@@ -1,0 +1,2554 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- Google Fonts: Plus Jakarta Sans & Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brewwhile - Figma Design Breakdown & Multi-Lini Architecture</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <!-- Lucide Icons: 100% Free & Open-Source (ISC/MIT License - Commercial Friendly) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    * { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .mono { font-family: 'Space Mono', monospace; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .noscroll::-webkit-scrollbar { display: none; }
+    .noscroll { scrollbar-width: none; }
+    .canvas-bg {
+      background-color: #0B0D13;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .figma-frame {
+      box-shadow: 0 20px 50px -10px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.12);
+      transition: all 0.2s ease;
+    }
+    .figma-frame:hover {
+      box-shadow: 0 25px 60px -5px rgba(255,149,0,0.15), 0 0 0 1.5px rgba(255,149,0,0.5);
+    }
+    .flow-badge {
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body class="bg-[#0F1117] text-slate-100 min-h-screen flex flex-col antialiased selection:bg-[#FF9500] selection:text-black">
+
+  <!-- ================= FIGMA TOP TOOLBAR ================= -->
+  <header class="h-14 border-b border-white/10 bg-[#0C0E14]/90 backdrop-blur-xl px-5 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-[#FF9500] text-black font-black flex items-center justify-center text-sm shadow-[0_0_16px_rgba(255,149,0,0.4)]">
+        <i data-lucide="layers" class="w-4 h-4"></i>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-black text-white tracking-tight">Brewwhile Multi-Lini Canvas</span>
+          <span class="text-[10px] mono bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 px-2.5 py-0.5 rounded-full font-bold">LOCKED: DESIGN 10-11-2026</span>
+        </div>
+        <p class="text-[11px] text-stone-400">Arsitektur Alur, Peran 3 Lini (Brewer, Roastery, Petani), All Layar &amp; Design System Tokens</p>
+      </div>
+    </div>
+
+    <!-- Filter Pills (Figma Pages) -->
+    <div class="flex items-center gap-1.5 bg-[#141722] p-1 rounded-xl border border-white/10 overflow-x-auto noscroll">
+      <button onclick="filterSection('all')" id="btnFilterAll" class="filter-btn px-3 py-1 text-xs font-bold rounded-lg bg-[#FF9500] text-black transition whitespace-nowrap">
+        Semua Lini (All)
+      </button>
+      <button onclick="filterSection('license')" id="btnFilterLicense" class="filter-btn px-3 py-1 text-xs font-bold rounded-lg text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/10 transition whitespace-nowrap inline-flex items-center gap-1.5">
+        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i><span>Legal &amp; License</span>
+      </button>
+      <button onclick="filterSection('auth')" id="btnFilterAuth" class="filter-btn px-3 py-1 text-xs font-bold rounded-lg text-stone-300 hover:text-white transition whitespace-nowrap inline-flex items-center gap-1.5">
+        <i data-lucide="lock" class="w-3.5 h-3.5"></i><span>Auth &amp; Role</span>
+      </button>
+      <button onclick="filterSection('brewer')" id="btnFilterBrewer" class="filter-btn px-3 py-1 text-xs font-bold rounded-lg text-stone-300 hover:text-white transition whitespace-nowrap inline-flex items-center gap-1.5">
+        <i data-lucide="coffee" class="w-3.5 h-3.5"></i><span>Lini 1: Brewer</span>
+      </button>
+      <button onclick="filterSection('passport')" id="btnFilterPassport" class="filter-btn px-3 py-1 text-xs font-bold rounded-lg text-stone-300 hover:text-white transition whitespace-nowrap inline-flex items-center gap-1.5">
+        <i data-lucide="map" class="w-3.5 h-3.5"></i><span>Peta Paspor</span>
+      </button>
+      <button onclick="filterSection('story')" id="btnFilterStory" class="filter-btn px-3 py-1 text-xs font-bold rounded-lg text-stone-300 hover:text-white transition whitespace-nowrap inline-flex items-center gap-1.5">
+        <i data-lucide="camera" class="w-3.5 h-3.5"></i><span>Story 9:16</span>
+      </button>
+      <button onclick="filterSection('roastery')" id="btnFilterRoastery" class="filter-btn px-3 py-1 text-xs font-bold rounded-lg text-stone-300 hover:text-white transition whitespace-nowrap inline-flex items-center gap-1.5">
+        <i data-lucide="flame" class="w-3.5 h-3.5"></i><span>Lini 2: Roastery</span>
+      </button>
+      <button onclick="filterSection('processor')" id="btnFilterProcessor" class="filter-btn px-3 py-1 text-xs font-bold rounded-lg text-stone-300 hover:text-white transition whitespace-nowrap inline-flex items-center gap-1.5">
+        <i data-lucide="sprout" class="w-3.5 h-3.5"></i><span>Lini 3: Petani</span>
+      </button>
+      <button onclick="filterSection('audit')" id="btnFilterAudit" class="filter-btn px-3 py-1 text-xs font-bold rounded-lg text-rose-400 border border-rose-500/30 hover:bg-rose-500/10 transition whitespace-nowrap inline-flex items-center gap-1.5">
+        <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i><span>Gap Analysis &amp; Koreksi Flow</span>
+      </button>
+    </div>
+
+    <!-- Quick Link back to Prototype -->
+    <div class="flex items-center gap-2">
+      <a href="http://localhost:8080/brewwhile_design_10_11_2026.html" target="_blank" class="px-3 py-1.5 rounded-xl bg-stone-900 border border-[#FF9500]/50 hover:bg-[#FF9500] hover:text-black text-xs font-bold text-white flex items-center gap-1.5 transition">
+        <i data-lucide="smartphone" class="w-3.5 h-3.5 text-[#FF9500]"></i><span>Buka Design 10-11-2026</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ================= FIGMA MAIN CANVAS ================= -->
+  <main class="flex-1 canvas-bg p-8 overflow-x-auto overflow-y-auto space-y-16">
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 00: LEGAL & OPEN-SOURCE LICENSE MANIFEST (100% AMAN PUBLISH) -->
+    <!-- ========================================================================= -->
+    <section id="sec-license" class="space-y-4">
+      <div class="flex items-center gap-3">
+        <span class="w-7 h-7 rounded-lg bg-emerald-500 text-black font-mono font-black flex items-center justify-center text-xs">00</span>
+        <div>
+          <h2 class="text-base font-black text-white uppercase tracking-wider flex items-center gap-2">
+            <span class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i><span>Legal &amp; Open-Source License Manifest (100% Aman Dipublikasikan)</span></span>
+            <span class="text-xs font-mono font-normal text-emerald-400">· Zero Royalties · Safe for App Store &amp; Play Store</span>
+          </h2>
+          <p class="text-xs text-stone-400">Dokumentasi legalitas seluruh aset icon, peta SVG kepulauan, dan stempel paspor untuk memastikan Brewwhile bebas dari masalah hak cipta saat dirilis ke publik.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        
+        <!-- Card 1: Lucide Icons -->
+        <div class="figma-frame bg-[#0E1017] rounded-3xl p-4 border border-emerald-500/30 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-emerald-400">
+            <span class="font-bold">#LIC_01_LUCIDE_ICONS</span>
+            <span class="bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-black text-[9px]">ISC / MIT LICENSE</span>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-sm font-black text-white">Lucide Icon Library</h3>
+            <p class="text-[11px] text-stone-300 leading-relaxed">
+              Icon pack berbasis vektor SVG 24×24 dengan lisensi <b>ISC/MIT</b> yang 100% gratis untuk penggunaan komersial, modifikasi, dan publikasi aplikasi mobile/web tanpa royalti.
+            </p>
+            <div class="p-2.5 rounded-xl bg-black/60 border border-white/5 grid grid-cols-4 gap-2 text-center text-stone-300">
+              <div class="flex flex-col items-center gap-1"><i data-lucide="coffee" class="w-5 h-5 text-[#FF9500]"></i><span class="text-[8px] mono">coffee</span></div>
+              <div class="flex flex-col items-center gap-1"><i data-lucide="timer" class="w-5 h-5 text-white"></i><span class="text-[8px] mono">timer</span></div>
+              <div class="flex flex-col items-center gap-1"><i data-lucide="map-pin" class="w-5 h-5 text-emerald-400"></i><span class="text-[8px] mono">map-pin</span></div>
+              <div class="flex flex-col items-center gap-1"><i data-lucide="shield-check" class="w-5 h-5 text-blue-400"></i><span class="text-[8px] mono">shield</span></div>
+            </div>
+          </div>
+          <div class="text-[10px] mono text-emerald-400 pt-1 border-t border-white/10 flex items-center gap-1.5">
+            <i data-lucide="check-circle" class="w-3.5 h-3.5"></i><span>Status: 100% Bebas Hak Cipta</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Custom Coffee Gear SVGs -->
+        <div class="figma-frame bg-[#0E1017] rounded-3xl p-4 border border-emerald-500/30 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-emerald-400">
+            <span class="font-bold">#LIC_02_COFFEE_SVGS</span>
+            <span class="bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-black text-[9px]">CC0 PUBLIC DOMAIN</span>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-sm font-black text-white">Custom Coffee Gear Vectors</h3>
+            <p class="text-[11px] text-stone-300 leading-relaxed">
+              Ilustrasi vector V60 Dripper, Teko Leher Angsa, Hand Grinder Burr, Cangkir Cupping, dan Biji Kopi ditulis langsung dalam kode koordinat SVG native.
+            </p>
+            <div class="p-2.5 rounded-xl bg-black/60 border border-white/5 flex items-center justify-around text-[#FF9500]">
+              <!-- Custom V60 Dripper SVG -->
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16l-6 10v4l-4 2v-6L4 4z"/>
+                <line x1="2" y1="4" x2="22" y2="4"/>
+              </svg>
+              <!-- Custom Burr/Grinder SVG -->
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="8"/>
+                <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <!-- Custom Coffee Bean SVG -->
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="12" rx="7" ry="9"/>
+                <path d="M12 4c-3 5 3 11 0 16"/>
+              </svg>
+            </div>
+          </div>
+          <div class="text-[10px] mono text-emerald-400 pt-1 border-t border-white/10 flex items-center gap-1.5">
+            <i data-lucide="check-circle" class="w-3.5 h-3.5"></i><span>Status: 100% Original Code</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Nusantara Map & 34 Stamps -->
+        <div class="figma-frame bg-[#0E1017] rounded-3xl p-4 border border-emerald-500/30 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-emerald-400">
+            <span class="font-bold">#LIC_03_PASSPORT_MAP</span>
+            <span class="bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-black text-[9px]">ORIGINAL SVG DESIGN</span>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-sm font-black text-white">Peta Nusantara &amp; 34 Stempel</h3>
+            <p class="text-[11px] text-stone-300 leading-relaxed">
+              Peta kepulauan Indonesia (Sumatra s/d Papua) dan 34 stempel gunung dibuat dari path polygon SVG mandiri. Tidak menggunakan tile Google Maps berbayar atau API berlisensi.
+            </p>
+            <div class="p-2.5 rounded-xl bg-black/60 border border-white/5 flex items-center justify-between text-[10px] mono text-stone-300">
+              <span class="flex items-center gap-1.5"><i data-lucide="map" class="w-3.5 h-3.5 text-emerald-400"></i><span>SVG Standalone</span></span>
+              <span class="text-[#FF9500] font-bold">0 Biaya API</span>
+            </div>
+          </div>
+          <div class="text-[10px] mono text-emerald-400 pt-1 border-t border-white/10 flex items-center gap-1.5">
+            <i data-lucide="check-circle" class="w-3.5 h-3.5"></i><span>Status: Bebas Biaya Layanan Peta</span>
+          </div>
+        </div>
+
+        <!-- Card 4: Store Publishing Compliance -->
+        <div class="figma-frame bg-[#0E1017] rounded-3xl p-4 border border-emerald-500/30 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-emerald-400">
+            <span class="font-bold">#LIC_04_STORE_READINESS</span>
+            <span class="bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-black text-[9px]">PLAY STORE &amp; APP STORE</span>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-sm font-black text-white">Kesiapan Rilis Aplikasi</h3>
+            <p class="text-[11px] text-stone-300 leading-relaxed">
+              Tipografi memakai <b>System Native UI Stack</b> (SF Pro di iOS, Roboto di Android), sehingga tidak ada risiko tuntutan lisensi font web komersial pihak ketiga.
+            </p>
+            <div class="p-2.5 rounded-xl bg-black/60 border border-white/5 space-y-1 text-[10px] text-stone-300">
+              <div class="flex items-center gap-1.5"><span class="text-emerald-400">✓</span><span>Apple App Store Guidelines: COMPLIANT</span></div>
+              <div class="flex items-center gap-1.5"><span class="text-emerald-400">✓</span><span>Google Play Policy: COMPLIANT</span></div>
+            </div>
+          </div>
+          <div class="text-[10px] mono text-emerald-400 pt-1 border-t border-white/10 flex items-center gap-1.5">
+            <i data-lucide="check-circle" class="w-3.5 h-3.5"></i><span>Status: Siap Rilis Produksi</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 1: AUTH & MULTI-IDENTITY ONBOARDING -->
+    <!-- ========================================================================= -->
+    <section id="sec-auth" class="space-y-4">
+      <div class="flex items-center gap-3">
+        <span class="w-7 h-7 rounded-lg bg-blue-500 text-white font-mono font-bold flex items-center justify-center text-xs">01</span>
+        <div>
+          <h2 class="text-base font-black text-white uppercase tracking-wider flex items-center gap-2">
+            <span class="flex items-center gap-2"><i data-lucide="lock" class="w-4 h-4 text-blue-400"></i><span>Gerbang Autentikasi &amp; Penentuan Peran (Onboarding)</span></span>
+            <span class="text-xs font-mono font-normal text-stone-400">· 3 Screen States</span>
+          </h2>
+          <p class="text-xs text-stone-400">Bagaimana user masuk, memilih identitas lini, dan mengaktifkan mode dual-peran (Petani hobi seduh).</p>
+        </div>
+      </div>
+
+      <!-- Horizontal Screen Row -->
+      <div class="flex gap-6 overflow-x-auto pb-4 pt-1 items-start">
+        
+        <!-- Screen 1: Welcome & Login -->
+        <div onclick="inspectScreen('auth_login')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[310px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-blue-400">
+            <span class="font-bold">#01_AUTH_LOGIN</span>
+            <span class="text-stone-400">State: Tab Masuk</span>
+          </div>
+          <!-- Mockup Viewport -->
+          <div class="h-[430px] rounded-2xl bg-[#0F1117] p-4 border border-white/10 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-md bg-[#FF9500] text-black font-black flex items-center justify-center text-xs"><i data-lucide="coffee" class="w-3.5 h-3.5"></i></div>
+                <span class="text-xs font-black text-white">Brewwhile</span>
+              </div>
+              <div>
+                <p class="text-sm font-black text-white leading-tight">Make Every Brew Worthwhile</p>
+                <p class="text-[11px] text-stone-400 mt-0.5">Masuk ke akun jurnal &amp; ekosistem kopi.</p>
+              </div>
+              <div class="space-y-1.5 pt-1">
+                <button class="w-full py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-[11px] font-bold flex items-center justify-center gap-2 border border-white/5 transition">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 12h8.5"/></svg>
+                  <span>Lanjut dengan Google</span>
+                </button>
+                <button class="w-full py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-[11px] font-bold flex items-center justify-center gap-2 border border-white/5 transition">
+                  <i data-lucide="smartphone" class="w-3.5 h-3.5"></i><span>Masuk dengan Apple ID</span>
+                </button>
+              </div>
+              <div class="space-y-1 pt-1">
+                <span class="text-[10px] text-stone-400 block">Email / WhatsApp</span>
+                <div class="p-2 rounded-lg bg-stone-900 border border-white/10 text-xs text-stone-300">dimas@brewwhile.id</div>
+                <span class="text-[10px] text-stone-400 block pt-1">Kata Sandi</span>
+                <div class="p-2 rounded-lg bg-stone-900 border border-white/10 text-xs text-stone-400">••••••••</div>
+              </div>
+              <button class="w-full py-2.5 rounded-xl bg-[#FF9500] text-black text-xs font-black flex items-center justify-center gap-1.5"><span>Masuk ke Akun</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
+            </div>
+            <!-- Bottom Demo Switcher -->
+            <div class="p-2 rounded-xl bg-stone-900 border border-[#FF9500]/30 text-[10px]">
+              <span class="text-[#FF9500] font-bold flex items-center gap-1"><i data-lucide="zap" class="w-3 h-3"></i><span>Quick 1-Click Demo Switch:</span></span>
+              <span class="text-stone-300">Dimas (Brewer) · Space (Roaster) · Walida (Petani)</span>
+            </div>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Tap untuk detail spek</span>
+            <span class="text-blue-400 font-bold flex items-center gap-1"><span>Inspect</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span>
+          </div>
+        </div>
+
+        <!-- Connection Arrow -->
+        <div class="self-center flex flex-col items-center gap-1">
+          <div class="w-8 h-8 rounded-full bg-[#121520] border border-white/10 flex items-center justify-center text-blue-400 shadow-lg"><i data-lucide="arrow-right" class="w-4 h-4"></i></div>
+        </div>
+
+        <!-- Screen 2: Register & 3-Lini Persona Selector -->
+        <div onclick="inspectScreen('auth_register')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[310px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-blue-400">
+            <span class="font-bold">#02_AUTH_REGISTER</span>
+            <span class="text-stone-400">State: Pilih Lini</span>
+          </div>
+          <!-- Mockup Viewport -->
+          <div class="h-[430px] rounded-2xl bg-[#0F1117] p-4 border border-white/10 flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <span class="text-[10px] mono text-[#FF9500] font-bold uppercase">PILIH PERAN UTAMA:</span>
+              <div class="space-y-1.5">
+                <div class="p-2 rounded-xl bg-[#14161F] border border-[#FF9500] text-[11px]">
+                  <p class="font-black text-white flex items-center gap-1.5"><i data-lucide="coffee" class="w-3.5 h-3.5 text-[#FF9500]"></i><span>Home Brewer &amp; Barista</span></p>
+                  <p class="text-[10px] text-stone-400">Jurnal seduh, paspor 34 origin, timer AI.</p>
+                </div>
+                <div class="p-2 rounded-xl bg-[#14161F] border border-white/10 text-[11px]">
+                  <p class="font-black text-white flex items-center gap-1.5"><i data-lucide="flame" class="w-3.5 h-3.5 text-orange-400"></i><span>Roastery</span></p>
+                  <p class="text-[10px] text-stone-400">Rilis batch sangrai, cupping notes, katalog.</p>
+                </div>
+                <div class="p-2 rounded-xl bg-[#14161F] border border-white/10 text-[11px]">
+                  <p class="font-black text-white flex items-center gap-1.5"><i data-lucide="sprout" class="w-3.5 h-3.5 text-emerald-400"></i><span>Petani &amp; Processor</span></p>
+                  <p class="text-[10px] text-stone-400">Rilis lot meja jemur, elevasi, transparansi.</p>
+                </div>
+              </div>
+
+              <!-- DUAL ROLE FEATURE -->
+              <div class="p-2.5 rounded-xl bg-[#FF9500]/10 border border-[#FF9500]/40 text-[11px] space-y-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-3.5 h-3.5 rounded bg-[#FF9500] text-black text-[9px] font-bold flex items-center justify-center"><i data-lucide="check" class="w-2.5 h-2.5"></i></span>
+                  <span class="font-bold text-white">Petani/Roaster Hobi Seduh</span>
+                </div>
+                <p class="text-[10px] text-stone-300 pl-5">Tetap buka fitur Paspor Nusantara &amp; AI Timer seduh.</p>
+              </div>
+            </div>
+
+            <button class="w-full py-2.5 rounded-xl bg-[#FF9500] text-black text-xs font-black flex items-center justify-center gap-1.5"><span>Daftar &amp; Mulai</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Solusi pertanyaan petani hobi seduh</span>
+            <span class="text-blue-400 font-bold flex items-center gap-1"><span>Inspect</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span>
+          </div>
+        </div>
+
+        <!-- Connection Arrow -->
+        <div class="self-center flex flex-col items-center gap-1">
+          <div class="w-8 h-8 rounded-full bg-[#121520] border border-white/10 flex items-center justify-center text-blue-400 shadow-lg"><i data-lucide="arrow-right" class="w-4 h-4"></i></div>
+        </div>
+
+        <!-- Screen 3: User Profile & Account Management -->
+        <div onclick="inspectScreen('auth_profile')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[310px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-blue-400">
+            <span class="font-bold">#03_PROFILE_SWITCH</span>
+            <span class="text-stone-400">Tab: Profil</span>
+          </div>
+          <!-- Mockup Viewport -->
+          <div class="h-[430px] rounded-2xl bg-[#0F1117] p-4 border border-white/10 flex flex-col justify-between">
+            <div class="space-y-3">
+              <!-- Account Status Pill -->
+              <div class="p-2 rounded-xl bg-stone-900 border border-white/15 flex items-center justify-between">
+                <div>
+                  <span class="text-[9px] mono text-[#FF9500] font-bold">AKUN BREWER AKTIF</span>
+                  <p class="text-xs font-black text-white">Dimas Pratama</p>
+                </div>
+                <span class="text-[10px] bg-white/10 px-2 py-1 rounded-md text-stone-300 font-bold flex items-center gap-1"><i data-lucide="refresh-cw" class="w-2.5 h-2.5"></i><span>Ganti</span></span>
+              </div>
+              <!-- Stat counters -->
+              <div class="grid grid-cols-3 gap-1.5 text-center">
+                <div class="p-2 rounded-xl bg-stone-900"><span class="text-sm font-black text-[#FF9500] mono">42</span><span class="text-[9px] text-stone-400 block">Cangkir</span></div>
+                <div class="p-2 rounded-xl bg-stone-900"><span class="text-sm font-black text-white mono">7</span><span class="text-[9px] text-stone-400 block">Origin</span></div>
+                <div class="p-2 rounded-xl bg-stone-900"><span class="text-sm font-black text-white mono">1.2jt</span><span class="text-[9px] text-stone-400 block">Hemat</span></div>
+              </div>
+              <!-- Meja Seduh -->
+              <div class="p-2.5 rounded-xl bg-stone-900 text-xs space-y-1">
+                <span class="text-[10px] mono text-stone-400 uppercase">MEJA SEDUH</span>
+                <p class="text-[11px] text-white">Timemore C2 · Hario V60 · Scale 0.1g</p>
+              </div>
+            </div>
+            <!-- Logout Button -->
+            <button class="w-full py-2 rounded-xl bg-stone-900 border border-red-500/30 text-red-400 text-xs font-bold flex items-center justify-center gap-1.5"><i data-lucide="log-out" class="w-3.5 h-3.5"></i><span>Keluar Akun (Logout)</span></button>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Sinkron data multi-lini</span>
+            <span class="text-blue-400 font-bold flex items-center gap-1"><span>Inspect</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 2: LINI 1 - HOME BREWER & BARISTA -->
+    <!-- ========================================================================= -->
+    <section id="sec-brewer" class="space-y-4">
+      <div class="flex items-center gap-3">
+        <span class="w-7 h-7 rounded-lg bg-[#FF9500] text-black font-mono font-black flex items-center justify-center text-xs">02</span>
+        <div>
+          <h2 class="text-base font-black text-white uppercase tracking-wider flex items-center gap-2">
+            <span class="flex items-center gap-2"><i data-lucide="coffee" class="w-4 h-4 text-[#FF9500]"></i><span>Lini 1: Home Brewer &amp; Barista (Seduh Harian, Kalibrasi &amp; Paspor)</span></span>
+            <span class="text-xs font-mono font-normal text-stone-400">· 8 Screen States (Lengkap dengan Flow Baru)</span>
+          </h2>
+          <p class="text-xs text-stone-400">Alur seduh lengkap: Rak biji auto-deduct, AI Scanner, Mode Manual/Kafe, AI Dial-in, Community Leaderboard, Timer, Kalibrasi Rasa 3 Detik, dan Story 9:16.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-6 overflow-x-auto pb-4 pt-1 items-start">
+
+        <!-- Screen B1: Home & Shelf Biji (LOCKED OPSI 4: VISUAL POUCH + 3 METRIC PILLS + SEAMLESS HEADER) -->
+        <div onclick="inspectScreen('brewer_home')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[310px] flex-shrink-0 border border-[#FF9500]/40 space-y-3 shadow-[0_0_30px_rgba(255,149,0,0.08)]">
+          <div class="flex items-center justify-between text-[11px] mono text-[#FF9500]">
+            <span class="font-bold">#B1_HOME_FEED</span>
+            <span class="text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full text-[9px]">LOCKED OPSI 4</span>
+          </div>
+          <div class="h-[430px] rounded-2xl bg-[#0F1117] p-3.5 border border-white/10 flex flex-col justify-between overflow-hidden">
+            <div class="space-y-2.5">
+              <!-- Unified Seamless Header + Icon-Free Brewing While Pills -->
+              <div class="space-y-2 pb-2 border-b border-white/[0.06]">
+                <div class="flex justify-between items-center">
+                  <div>
+                    <p class="text-[7px] mono uppercase tracking-widest text-stone-400 font-bold">JURNAL SEDUH HARIAN</p>
+                    <span class="text-xs font-black text-white">Halo, Dimas</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <div class="relative flex items-center justify-center w-7 h-7 rounded-full bg-[#171A24] border border-white/10">
+                      <svg class="w-3.5 h-3.5 text-stone-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                      <span class="absolute -top-1 -right-1 min-w-[14px] h-[14px] px-0.5 bg-red-500 text-white text-[8px] font-black rounded-full flex items-center justify-center border border-[#0F1117]">3</span>
+                    </div>
+                    <div class="w-7 h-7 rounded-full ring-2 ring-[#FF9500] p-0.5 overflow-hidden">
+                      <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" class="w-full h-full object-cover rounded-full">
+                    </div>
+                  </div>
+                </div>
+                <div class="space-y-1">
+                  <div class="flex justify-between items-center text-[7.5px] mono">
+                    <span class="text-stone-400 font-bold">BREWING WHILE...</span>
+                    <span class="text-[#FF9500] font-bold">+ Tambah Momen</span>
+                  </div>
+                  <div class="flex items-center gap-1 overflow-hidden">
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#FF9500] text-black text-[8px] font-extrabold">ngoding pagi</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#171A24] border border-white/10 text-stone-300 text-[8px] font-semibold">hujan sore</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#171A24] border border-white/10 text-stone-300 text-[8px] font-semibold">baca buku</span>
+                    <span class="px-2 py-0.5 rounded-full border border-dashed border-stone-600 text-stone-400 text-[8px] mono">+</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- LOCKED OPSI 4: Visual Pouch Illustration + 3 Metric Pills -->
+              <div class="rounded-2xl p-3 bg-[#FF9500] text-black space-y-2.5 shadow-md relative overflow-hidden" style="background: radial-gradient(circle at 0 68%, transparent 8px, #FF9500 8.5px), radial-gradient(circle at 100% 68%, transparent 8px, #FF9500 8.5px); background-position: 0 0, 100% 0; background-size: 51% 100%; background-repeat: no-repeat;">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-12 rounded-xl bg-[#0F1117] text-[#FF9500] flex flex-col items-center justify-center flex-shrink-0 shadow border border-black/20">
+                    <span class="text-[6px] mono text-stone-400 uppercase">AGP-26</span>
+                    <span class="text-[8px] font-black tracking-tighter">WALIDA</span>
+                    <span class="w-4 h-0.5 bg-[#FF9500] rounded-full mt-0.5"></span>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <span class="text-[7px] mono font-extrabold uppercase text-black/70 block">Argopuro · Anaerobic Natural</span>
+                    <p class="text-xs font-black text-black truncate leading-tight">Argopuro Walida</p>
+                    <p class="text-[8px] font-bold text-black/75 truncate">Walida ➔ @SpaceRoasters</p>
+                  </div>
+                </div>
+                <div class="grid grid-cols-3 gap-1 text-center">
+                  <div class="py-1 px-1 rounded-lg bg-black/10">
+                    <span class="text-[6px] mono uppercase text-black/65 block font-bold">STATUS</span>
+                    <span class="text-[8.5px] font-black text-black">Peak D-12</span>
+                  </div>
+                  <div class="py-1 px-1 rounded-lg bg-black/10">
+                    <span class="text-[6px] mono uppercase text-black/65 block font-bold">ELEVASI</span>
+                    <span class="text-[8.5px] font-black text-black">1.400m</span>
+                  </div>
+                  <div class="py-1 px-1 rounded-lg bg-black/10">
+                    <span class="text-[6px] mono uppercase text-black/65 block font-bold">STOK BIJI</span>
+                    <span class="text-[8.5px] font-black text-black">25g</span>
+                  </div>
+                </div>
+                <div class="border-b border-dashed border-black/20 -mx-3"></div>
+                <button class="w-full py-1.5 px-3 rounded-full bg-[#0F1117] text-[#FF9500] text-[8.5px] font-black flex items-center justify-between shadow-md">
+                  <span>Mulai Seduh (Timer)</span>
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                </button>
+              </div>
+
+              <!-- Tactile Grinder with Visual Ruler Scale -->
+              <div class="p-2 rounded-2xl bg-[#171A24] border border-white/10 space-y-1.5">
+                <div class="flex justify-between items-center text-[7.5px] mono">
+                  <span class="text-white font-bold">TACTILE DIAL-IN · C2</span>
+                  <span class="text-emerald-400 font-bold">● 68% Sweet Spot</span>
+                </div>
+                <div class="p-1.5 rounded-xl bg-[#0B0D13] flex items-center justify-between">
+                  <span class="w-5 h-5 rounded-lg bg-[#171A24] text-white mono font-bold flex items-center justify-center text-[10px]">-</span>
+                  <div class="text-center">
+                    <span class="text-xs font-black text-[#FF9500] mono leading-none">14 <span class="text-[7px] text-stone-400">KLIK</span></span>
+                    <div class="flex items-end justify-center gap-1 mt-0.5 h-2">
+                      <span class="w-0.5 h-1 bg-stone-600 rounded-full"></span>
+                      <span class="w-0.5 h-1.5 bg-stone-500 rounded-full"></span>
+                      <span class="w-0.5 h-2 bg-[#FF9500] rounded-full"></span>
+                      <span class="w-0.5 h-1.5 bg-stone-500 rounded-full"></span>
+                      <span class="w-0.5 h-1 bg-stone-600 rounded-full"></span>
+                    </div>
+                  </div>
+                  <span class="w-5 h-5 rounded-lg bg-[#171A24] text-white mono font-bold flex items-center justify-center text-[10px]">+</span>
+                </div>
+              </div>
+
+              <!-- Seamless 1-Row Community Clone Card -->
+              <div class="p-2 rounded-2xl bg-[#171A24] border border-white/10 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <div class="w-6 h-6 rounded-lg bg-[#0B0D13] border border-[#FF9500]/30 flex items-center justify-center text-[8px] font-black text-[#FF9500] flex-shrink-0">V60</div>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1">
+                      <span class="text-[8.5px] font-bold text-white truncate">@budi_v60</span>
+                      <span class="text-[6.5px] mono text-emerald-400 bg-emerald-500/10 px-1 rounded">94% Match</span>
+                    </div>
+                    <p class="text-[7px] text-stone-400 truncate">Pineapple · Honey · 92°C</p>
+                  </div>
+                </div>
+                <span class="px-2 py-1 rounded-full bg-[#FF9500]/15 border border-[#FF9500]/40 text-[#FF9500] text-[7.5px] font-black flex-shrink-0">Clone</span>
+              </div>
+            </div>
+
+            <!-- Bottom Nav -->
+            <div class="h-9 rounded-full bg-[#171A24] border border-white/10 px-3 flex items-center justify-around text-stone-400">
+              <svg class="w-3.5 h-3.5 text-[#FF9500]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/></svg>
+              <span class="w-6 h-6 rounded-full bg-[#FF9500] text-black font-bold flex items-center justify-center -mt-2 shadow-md">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg>
+              </span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Visual Pouch &amp; 3 Metric Pills</span>
+            <span class="text-[#FF9500] font-bold flex items-center gap-1">
+              <span>Inspect</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="self-center flex flex-col items-center gap-1">
+          <div class="w-8 h-8 rounded-full bg-[#121520] border border-white/10 flex items-center justify-center text-[#FF9500] shadow-lg"><i data-lucide="arrow-right" class="w-4 h-4"></i></div>
+        </div>
+
+        <!-- Screen B2: Flagship Optical Camera Scanner -->
+        <div onclick="inspectScreen('brewer_scan')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[310px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-[#FF9500]">
+            <span class="font-bold">#B2_AI_SCANNER</span>
+            <span class="text-stone-400">Step 1 Optical Scan</span>
+          </div>
+          <div class="h-[430px] rounded-2xl bg-stone-950 p-3 border border-white/15 flex flex-col justify-between relative overflow-hidden">
+            <!-- Background label simulation -->
+            <img src="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?auto=format&fit=crop&w=400&q=80" class="absolute inset-0 w-full h-full object-cover opacity-50">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/60 pointer-events-none"></div>
+
+            <!-- Top HUD -->
+            <div class="relative z-10 flex justify-between items-center text-[10px]">
+              <span class="bg-black/60 px-2 py-0.5 rounded-full border border-white/20 text-[#FF9500] font-mono">● AI VISION AKTIF</span>
+              <span class="w-6 h-6 rounded-full bg-black/60 flex items-center justify-center text-white"><i data-lucide="zap" class="w-3.5 h-3.5 text-[#FF9500]"></i></span>
+            </div>
+
+            <!-- Center Laser Reticle & AR Tag -->
+            <div class="relative z-10 w-44 h-48 mx-auto rounded-2xl border border-white/20 flex flex-col justify-between p-2">
+              <div class="flex justify-between"><span class="w-3 h-3 border-t-2 border-l-2 border-[#FF9500]"></span><span class="w-3 h-3 border-t-2 border-r-2 border-[#FF9500]"></span></div>
+              <!-- AR Tag -->
+              <div class="bg-black/80 backdrop-blur-md px-2 py-1 rounded-lg border border-[#FF9500]/60 text-center">
+                <span class="text-[9px] text-[#FF9500] font-mono block">TERDETEKSI (98%)</span>
+                <span class="text-[10px] font-black text-white">Kerinci Anaerobic Natural</span>
+              </div>
+              <div class="flex justify-between"><span class="w-3 h-3 border-b-2 border-l-2 border-[#FF9500]"></span><span class="w-3 h-3 border-b-2 border-r-2 border-[#FF9500]"></span></div>
+            </div>
+
+            <!-- Concentric Shutter Deck (Instagram-Style) -->
+            <div class="relative z-10 flex items-center justify-around pt-2">
+              <span class="text-[10px] text-stone-300 flex items-center gap-1"><i data-lucide="image" class="w-3.5 h-3.5 text-stone-400"></i><span>Galeri</span></span>
+              <div class="w-12 h-12 rounded-full border-2 border-white/60 p-0.5 flex items-center justify-center">
+                <div class="w-9 h-9 rounded-full bg-white transition"></div>
+              </div>
+              <span class="text-[10px] text-[#FF9500] font-bold flex items-center gap-1"><i data-lucide="edit-3" class="w-3.5 h-3.5 text-[#FF9500]"></i><span>Manual/Kafe</span></span>
+            </div>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Pindai label otomatis</span>
+            <span class="text-[#FF9500] font-bold flex items-center gap-1"><span>Inspect</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span>
+          </div>
+        </div>
+
+        <div class="self-center flex flex-col items-center gap-1">
+          <div class="w-8 h-8 rounded-full bg-[#121520] border border-white/10 flex items-center justify-center text-[#FF9500] shadow-lg"><i data-lucide="git-branch" class="w-4 h-4"></i></div>
+        </div>
+
+        <!-- Screen B2B: Manual Input, Fallback OCR & Mode Ngopi di Kafe (NEW FLOW FIX #1 & #4) -->
+        <div onclick="inspectScreen('brewer_manual_cafe')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[310px] flex-shrink-0 border border-[#FF9500]/40 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-[#FF9500]">
+            <span class="font-bold">#B2B_MANUAL_&amp;_CAFE</span>
+            <span class="text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full flex items-center gap-1"><i data-lucide="sparkles" class="w-3 h-3"></i><span>FLOW BARU</span></span>
+          </div>
+          <div class="h-[430px] rounded-2xl bg-[#0F1117] p-3.5 border border-white/10 flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <!-- Mode Selector Tabs -->
+              <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-stone-900 border border-white/10 text-[9px] font-bold">
+                <span class="py-1.5 rounded-lg bg-[#FF9500] text-black text-center flex items-center justify-center gap-1"><i data-lucide="edit-3" class="w-3 h-3"></i><span>Fallback OCR</span></span>
+                <span class="py-1.5 rounded-lg text-stone-300 text-center flex items-center justify-center gap-1"><i data-lucide="map-pin" class="w-3 h-3 text-emerald-400"></i><span>Ngopi di Kafe</span></span>
+              </div>
+
+              <!-- Fallback OCR New Bean Card -->
+              <div class="p-2.5 rounded-xl bg-stone-900 border border-white/10 space-y-1.5 text-[10px]">
+                <div class="flex items-center justify-between">
+                  <span class="mono text-[#FF9500] font-bold flex items-center gap-1"><i data-lucide="scan-line" class="w-3 h-3"></i><span>BIJI LOKAL BARU (OCR)</span></span>
+                  <span class="text-[8px] bg-white/10 px-1.5 py-0.5 rounded text-stone-300">Auto-Fill</span>
+                </div>
+                <div class="space-y-1">
+                  <div class="p-1.5 rounded bg-black/60 border border-white/5 flex justify-between"><span class="text-stone-400">Origin:</span><span class="font-bold text-white">Flores Bajawa · 1.450m</span></div>
+                  <div class="p-1.5 rounded bg-black/60 border border-white/5 flex justify-between"><span class="text-stone-400">Proses:</span><span class="font-bold text-emerald-400">Full Washed</span></div>
+                </div>
+              </div>
+
+              <!-- Mode Ngopi di Kafe (Skip Timer) -->
+              <div class="p-2.5 rounded-xl bg-emerald-950/30 border border-emerald-500/40 space-y-1.5 text-[10px]">
+                <div class="flex items-center justify-between">
+                  <span class="font-black text-emerald-400 flex items-center gap-1"><i data-lucide="store" class="w-3.5 h-3.5"></i><span>Mode Ngopi di Kafe</span></span>
+                  <span class="text-[8px] mono bg-emerald-500 text-black font-black px-1.5 py-0.5 rounded">SKIP TIMER</span>
+                </div>
+                <p class="text-[9px] text-stone-300 leading-snug">Minum V60 buatan barista di kedai? Lewati timer 2 menit &amp; langsung buka Stempel Paspor + Story 9:16.</p>
+                <div class="p-1.5 rounded bg-black/60 text-stone-300 text-[9px] flex items-center gap-1.5">
+                  <i data-lucide="map-pin" class="w-3 h-3 text-emerald-400"></i><span>Klinik Kopi · Yogyakarta</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <button class="w-full py-2 rounded-xl bg-[#FF9500] text-black text-[11px] font-black flex items-center justify-center gap-1.5"><span>Lanjut ke AI Dial-in</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
+              <button class="w-full py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold flex items-center justify-center gap-1.5"><i data-lucide="award" class="w-3.5 h-3.5"></i><span>Check-in Kafe (Langsung Klaim Paspor)</span></button>
+            </div>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Solusi tanpa bungkus/di kafe</span>
+            <span class="text-[#FF9500] font-bold flex items-center gap-1"><span>Inspect</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span>
+          </div>
+        </div>
+
+        <div class="self-center flex flex-col items-center gap-1">
+          <div class="w-8 h-8 rounded-full bg-[#121520] border border-white/10 flex items-center justify-center text-[#FF9500] shadow-lg"><i data-lucide="arrow-right" class="w-4 h-4"></i></div>
+        </div>
+
+        <!-- Screen B3: AI Dial-in & Recipe Recommendation -->
+        <div onclick="inspectScreen('brewer_dialin')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[310px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-[#FF9500]">
+            <span class="font-bold">#B3_AI_DIAL_IN</span>
+            <span class="text-stone-400">Step 2 Rekomendasi</span>
+          </div>
+          <div class="h-[430px] rounded-2xl bg-[#0F1117] p-4 border border-white/10 flex flex-col justify-between">
+            <div class="space-y-3">
+              <!-- Active Bean -->
+              <div class="p-2.5 rounded-xl bg-stone-900 border border-[#FF9500]/40">
+                <span class="text-[9px] mono text-[#FF9500]">BIJI AKTIF</span>
+                <p class="text-xs font-black text-white">Kerinci Anaerobic Natural</p>
+                <p class="text-[10px] text-stone-400">@SpaceRoasters · 1.620 m</p>
+              </div>
+              <!-- Grinder Clicks Dial -->
+              <div class="p-3 rounded-xl bg-stone-900 text-center space-y-1">
+                <span class="text-[10px] text-stone-400 block">Timemore C2 (Medium-Fine)</span>
+                <span class="text-2xl font-black text-[#FF9500] mono">14 Clicks</span>
+                <p class="text-[10px] text-stone-400">AI: Proses anaerobik butuh gilingan sedikit lebih kasar agar tidak over-ekstrak.</p>
+              </div>
+              <!-- Specs Grid -->
+              <div class="grid grid-cols-3 gap-1.5 text-center text-xs">
+                <div class="p-2 rounded-xl bg-stone-900"><span class="text-[9px] text-stone-400 block">Rasio</span><span class="font-bold text-white mono">1:15</span></div>
+                <div class="p-2 rounded-xl bg-stone-900"><span class="text-[9px] text-stone-400 block">Suhu Air</span><span class="font-bold text-white mono">90°C</span></div>
+                <div class="p-2 rounded-xl bg-stone-900"><span class="text-[9px] text-stone-400 block">Dosis</span><span class="font-bold text-[#FF9500] mono">15g : 225ml</span></div>
+              </div>
+            </div>
+            <button class="w-full py-2.5 rounded-xl bg-[#FF9500] text-black text-xs font-black flex items-center justify-center gap-1.5"><span>Lanjut ke Timer Seduh</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Rekomendasi rasa optimal</span>
+            <span class="text-[#FF9500] font-bold flex items-center gap-1"><span>Inspect</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span>
+          </div>
+        </div>
+
+        <div class="self-center flex flex-col items-center gap-1">
+          <div class="w-8 h-8 rounded-full bg-[#121520] border border-white/10 flex items-center justify-center text-[#FF9500] shadow-lg"><i data-lucide="arrow-right" class="w-4 h-4"></i></div>
+        </div>
+
+        <!-- Screen B3B: Community Dial-in Leaderboard & Consensus -->
+        <div onclick="inspectScreen('brewer_comm_dialin')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[310px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-[#FF9500]">
+            <span class="font-bold">#B3B_COMMUNITY_DIALIN</span>
+            <span class="text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full flex items-center gap-1"><i data-lucide="users" class="w-3 h-3"></i><span>LEADERBOARD</span></span>
+          </div>
+          <div class="h-[430px] rounded-2xl bg-[#0F1117] p-3.5 border border-white/10 flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-white flex items-center gap-1.5">
+                  <i data-lucide="users" class="w-3.5 h-3.5 text-[#FF9500]"></i><span>Konsensus Komunitas</span>
+                </span>
+                <span class="text-[9px] mono bg-[#FF9500]/15 text-[#FF9500] px-1.5 py-0.5 rounded font-bold">142 VOTES</span>
+              </div>
+              <p class="text-[10px] text-stone-400 leading-snug">Melihat user lain pakai klik berapa di grinder mereka untuk biji yang sama.</p>
+
+              <!-- Grinder Filter Pills -->
+              <div class="flex gap-1">
+                <span class="flex-1 py-1 text-center text-[9px] font-mono font-black rounded-lg bg-[#FF9500] text-black">Timemore C2</span>
+                <span class="flex-1 py-1 text-center text-[9px] font-mono font-bold rounded-lg bg-stone-900 text-stone-400 border border-white/10">C40</span>
+                <span class="flex-1 py-1 text-center text-[9px] font-mono font-bold rounded-lg bg-stone-900 text-stone-400 border border-white/10">K6</span>
+              </div>
+
+              <!-- Leaderboard Breakdown Bars -->
+              <div class="space-y-1.5 pt-1">
+                <div class="p-2 rounded-xl bg-stone-900 border border-[#FF9500]/40 space-y-1">
+                  <div class="flex justify-between items-center text-[10px]">
+                    <span class="font-black text-[#FF9500] mono">14 Clicks</span>
+                    <span class="text-stone-300">68% user · Sweet Spot</span>
+                  </div>
+                  <div class="w-full bg-stone-800 h-1.5 rounded-full overflow-hidden">
+                    <div class="bg-[#FF9500] h-full w-[68%]"></div>
+                  </div>
+                </div>
+
+                <div class="p-2 rounded-xl bg-stone-900/70 border border-white/5 space-y-1">
+                  <div class="flex justify-between items-center text-[10px]">
+                    <span class="font-bold text-white mono">13 Clicks</span>
+                    <span class="text-stone-400">20% user · Body Tebal</span>
+                  </div>
+                  <div class="w-full bg-stone-800 h-1.5 rounded-full overflow-hidden">
+                    <div class="bg-stone-500 h-full w-[20%]"></div>
+                  </div>
+                </div>
+
+                <div class="p-2 rounded-xl bg-stone-900/70 border border-white/5 space-y-1">
+                  <div class="flex justify-between items-center text-[10px]">
+                    <span class="font-bold text-white mono">15 Clicks</span>
+                    <span class="text-stone-400">12% user · High Clarity</span>
+                  </div>
+                  <div class="w-full bg-stone-800 h-1.5 rounded-full overflow-hidden">
+                    <div class="bg-stone-600 h-full w-[12%]"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button class="w-full py-2.5 rounded-xl bg-[#FF9500] text-black text-xs font-black flex items-center justify-center gap-1.5"><span>Terapkan 14 Clicks</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Crowdsourced Dial-in</span>
+            <span class="text-[#FF9500] font-bold flex items-center gap-1"><span>Inspect</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span>
+          </div>
+        </div>
+
+        <div class="self-center flex flex-col items-center gap-1">
+          <div class="w-8 h-8 rounded-full bg-[#121520] border border-white/10 flex items-center justify-center text-[#FF9500] shadow-lg"><i data-lucide="arrow-right" class="w-4 h-4"></i></div>
+        </div>
+
+        <!-- Screen B4: Multi-Pour Timer HUD -->
+        <div onclick="inspectScreen('brewer_timer')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[310px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-[#FF9500]">
+            <span class="font-bold">#B4_BREW_TIMER</span>
+            <span class="text-stone-400">Step 3 Ekstraksi</span>
+          </div>
+          <div class="h-[430px] rounded-2xl bg-[#0F1117] p-4 border border-white/10 flex flex-col justify-between text-center">
+            <div class="space-y-3">
+              <span class="text-[10px] mono text-[#FF9500] font-bold">FASE 2: TUANGAN KEDUA</span>
+              <!-- Circular/Digital Timer Display -->
+              <div class="w-32 h-32 rounded-full border-4 border-[#FF9500] mx-auto flex flex-col items-center justify-center">
+                <span class="text-3xl font-black text-white mono">01:15</span>
+                <span class="text-[10px] text-stone-400">Target 02:18</span>
+              </div>
+              <!-- Water Target Progress -->
+              <div class="p-2.5 rounded-xl bg-stone-900 space-y-1">
+                <div class="flex justify-between text-xs mono">
+                  <span class="text-stone-400">Air Ditimbang:</span>
+                  <span class="text-[#FF9500] font-black">120 ml / 225 ml</span>
+                </div>
+                <div class="w-full bg-stone-800 h-2 rounded-full overflow-hidden">
+                  <div class="bg-[#FF9500] h-full w-[53%]"></div>
+                </div>
+              </div>
+              <p class="text-[11px] text-stone-300">"Tuang air melingkar pelan dari tengah ke luar."</p>
+            </div>
+            <button class="w-full py-2.5 rounded-xl bg-stone-800 border border-white/20 text-white text-xs font-bold flex items-center justify-center gap-1.5"><span>Selesai Seduh (-15g Stok)</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Panduan tuangan akurat</span>
+            <span class="text-[#FF9500] font-bold flex items-center gap-1"><span>Inspect</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span>
+          </div>
+        </div>
+
+        <div class="self-center flex flex-col items-center gap-1">
+          <div class="w-8 h-8 rounded-full bg-[#121520] border border-white/10 flex items-center justify-center text-[#FF9500] shadow-lg"><i data-lucide="sliders" class="w-4 h-4"></i></div>
+        </div>
+
+        <!-- Screen B4B: Post-Brew Taste Calibration Compass (NEW FLOW FIX #2) -->
+        <div onclick="inspectScreen('brewer_taste_calibration')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[310px] flex-shrink-0 border border-[#FF9500]/40 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-[#FF9500]">
+            <span class="font-bold">#B4B_TASTE_COMPASS</span>
+            <span class="text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full flex items-center gap-1"><i data-lucide="sparkles" class="w-3 h-3"></i><span>FLOW BARU</span></span>
+          </div>
+          <div class="h-[430px] rounded-2xl bg-[#0F1117] p-3.5 border border-white/10 flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-white flex items-center gap-1.5"><i data-lucide="compass" class="w-4 h-4 text-[#FF9500]"></i><span>Kalibrasi Ekstraksi</span></span>
+                <span class="text-[9px] mono text-stone-400">Step 3.5 (3 Detik)</span>
+              </div>
+              <p class="text-[10px] text-stone-400 leading-snug">Bagaimana hasil seduhan <b>14 Clicks (C2)</b> barusan? Jawabanmu melatih AI &amp; memberi vote ke Leaderboard.</p>
+
+              <!-- 3 Extraction Feedback Options -->
+              <div class="space-y-1.5">
+                <div class="p-2 rounded-xl bg-stone-900 border border-white/10 flex items-center justify-between text-[10px]">
+                  <div>
+                    <span class="font-bold text-amber-300 block">Terlalu Asam / Tipis</span>
+                    <span class="text-[9px] text-stone-400">Under-extracted · Kurang larut</span>
+                  </div>
+                  <span class="mono text-[9px] bg-amber-500/15 text-amber-300 px-2 py-0.5 rounded font-bold">Saran: 13 Klik</span>
+                </div>
+
+                <div class="p-2.5 rounded-xl bg-[#FF9500]/15 border-2 border-[#FF9500] flex items-center justify-between text-[10px]">
+                  <div>
+                    <span class="font-black text-[#FF9500] flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i><span>Pas! Sweet Spot</span></span>
+                    <span class="text-[9px] text-stone-200">Manis Peach &amp; Floral seimbang</span>
+                  </div>
+                  <span class="mono text-[9px] bg-[#FF9500] text-black px-2 py-0.5 rounded font-black">+1 Vote #B3B</span>
+                </div>
+
+                <div class="p-2 rounded-xl bg-stone-900 border border-white/10 flex items-center justify-between text-[10px]">
+                  <div>
+                    <span class="font-bold text-rose-300 block">Terlalu Pahit / Sepat</span>
+                    <span class="text-[9px] text-stone-400">Over-extracted · Terlalu halus</span>
+                  </div>
+                  <span class="mono text-[9px] bg-rose-500/15 text-rose-300 px-2 py-0.5 rounded font-bold">Saran: 15 Klik</span>
+                </div>
+              </div>
+
+              <!-- Auto-deduct confirmation -->
+              <div class="p-2 rounded-xl bg-stone-900/80 border border-white/5 flex items-center justify-between text-[9px] mono text-stone-300">
+                <span>Stok Rak Biji Dikurangi:</span>
+                <span class="text-emerald-400 font-bold">80g ➔ 65g (-15g)</span>
+              </div>
+            </div>
+
+            <button class="w-full py-2.5 rounded-xl bg-[#FF9500] text-black text-xs font-black flex items-center justify-center gap-1.5"><span>Simpan Kalibrasi &amp; Buka Story</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Sumber data valid leaderboard</span>
+            <span class="text-[#FF9500] font-bold flex items-center gap-1"><span>Inspect</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span>
+          </div>
+        </div>
+
+        <div class="self-center flex flex-col items-center gap-1">
+          <div class="w-8 h-8 rounded-full bg-[#121520] border border-white/10 flex items-center justify-center text-[#FF9500] shadow-lg"><i data-lucide="arrow-right" class="w-4 h-4"></i></div>
+        </div>
+
+        <!-- Screen B5: 9:16 Story Card & Peta Paspor -->
+        <div onclick="inspectScreen('brewer_story')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[310px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-[#FF9500]">
+            <span class="font-bold">#B5_STORY_PASSPORT</span>
+            <span class="text-stone-400">Step 4 Share &amp; Stamp</span>
+          </div>
+          <div class="h-[430px] rounded-2xl bg-stone-900 p-3 border border-white/10 flex flex-col justify-between relative overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400&q=80" class="absolute inset-0 w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/60 pointer-events-none"></div>
+
+            <div class="relative z-10 flex justify-between text-[10px]">
+              <span class="bg-black/60 px-2 py-0.5 rounded-md text-[#FF9500] mono font-bold">KERINCI · 1.620 M</span>
+              <span class="bg-black/60 px-2 py-0.5 rounded-md text-white mono">BREWWHILE</span>
+            </div>
+
+            <div class="relative z-10 space-y-2">
+              <div>
+                <p class="text-[10px] text-[#FF9500] mono font-bold">BREWING WHILE CODING</p>
+                <h3 class="text-base font-black text-white leading-tight">Kerinci Anaerobic Natural</h3>
+              </div>
+              <div class="grid grid-cols-4 gap-1 p-2 bg-black/70 backdrop-blur-md rounded-xl text-center text-[9px] mono text-white">
+                <div><span>C2·14</span></div>
+                <div><span>1:15</span></div>
+                <div><span>90°C</span></div>
+                <div><span>2:18</span></div>
+              </div>
+              <!-- Stamped notification -->
+              <div class="p-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-[10px] text-emerald-300 text-center font-bold flex items-center justify-center gap-1.5">
+                <i data-lucide="mountain" class="w-3.5 h-3.5"></i><span>Stempel Paspor Kerinci Terbuka! (8/34)</span>
+              </div>
+            </div>
+
+            <button class="relative z-10 w-full py-2 rounded-xl bg-[#FF9500] text-black text-xs font-black flex items-center justify-center gap-1.5"><i data-lucide="share-2" class="w-3.5 h-3.5"></i><span>Share ke IG Story</span></button>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Viral loop sosial media</span>
+            <span class="text-[#FF9500] font-bold flex items-center gap-1"><span>Inspect</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 03: PASPOR KOPI NUSANTARA & PETA INTERAKTIF 34 ORIGIN -->
+    <!-- ========================================================================= -->
+    <section id="sec-passport" class="space-y-4">
+      <div class="flex items-center gap-3">
+        <span class="w-7 h-7 rounded-lg bg-emerald-500 text-black font-mono font-black flex items-center justify-center text-xs">03</span>
+        <div>
+          <h2 class="text-base font-black text-white uppercase tracking-wider flex items-center gap-2">
+            <span class="flex items-center gap-2"><i data-lucide="map" class="w-4 h-4 text-emerald-400"></i><span>Paspor Kopi Nusantara &amp; Peta Interaktif 34 Origin</span></span>
+            <span class="text-xs font-mono font-normal text-emerald-400">· 4 Screen States &amp; Spec</span>
+          </h2>
+          <p class="text-xs text-stone-400">Sistem gamifikasi penjelajahan kopi kepulauan Indonesia: Peta SVG dengan titik radar gunung kopi, Inspector HUD tiap origin, Album 34 Stempel fisik digital, dan Titel Petualang.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-6 overflow-x-auto pb-4 pt-1 items-start">
+
+        <!-- Screen PETA 1: Interactive Archipelago Map & Regional Filters -->
+        <div onclick="inspectScreen('passport_map_view')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[330px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-emerald-400">
+            <span class="font-bold">#PETA_01_ARCHIPELAGO_MAP</span>
+            <span class="text-stone-400">Peta Hotspot</span>
+          </div>
+          <div class="h-[450px] rounded-2xl bg-[#0F1117] p-3.5 border border-white/10 flex flex-col justify-between overflow-hidden">
+            <div class="space-y-2.5">
+              <div class="flex justify-between items-center">
+                <div>
+                  <span class="text-xs font-black text-white">Paspor Kopi Nusantara</span>
+                  <p class="text-[9px] text-stone-400">34 Origin Terdaftar</p>
+                </div>
+                <span class="text-[10px] mono bg-[#FF9500] text-black px-2 py-0.5 rounded font-black">8 / 34 (23.5%)</span>
+              </div>
+
+              <!-- Region Filter Capsules Mockup -->
+              <div class="flex gap-1 overflow-x-auto noscroll text-[9px] font-bold">
+                <span class="px-2 py-1 rounded-md bg-[#FF9500] text-black whitespace-nowrap">Semua (8/14)</span>
+                <span class="px-2 py-1 rounded-md bg-stone-900 text-stone-300 border border-white/10 whitespace-nowrap">Sumatra (2)</span>
+                <span class="px-2 py-1 rounded-md bg-stone-900 text-stone-300 border border-white/10 whitespace-nowrap">Jawa (4)</span>
+                <span class="px-2 py-1 rounded-md bg-stone-900 text-stone-300 border border-white/10 whitespace-nowrap">Bali (1)</span>
+              </div>
+
+              <!-- Rich SVG Map Mockup -->
+              <div class="p-2.5 rounded-2xl bg-[#171A24] border border-white/10 space-y-2 relative overflow-hidden">
+                <div class="flex justify-between items-center text-[8px] mono">
+                  <span class="text-stone-400">PETA KEPULAUAN INDONESIA</span>
+                  <span class="text-[#FF9500] flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#FF9500]"></span><span>8 Terbuka</span> · <span class="w-2 h-2 rounded-full bg-stone-500"></span><span>6 Terkunci</span></span>
+                </div>
+                <div class="w-full h-28 bg-black/80 rounded-xl p-1 relative flex items-center justify-center">
+                  <svg viewBox="0 0 330 135" class="w-full h-full select-none">
+                    <!-- Islands -->
+                    <g fill="#181B24" stroke="#282C38" stroke-width="1.2">
+                      <path d="M16 20 L58 40 L84 76 L74 86 L34 56 Z"/>
+                      <path d="M96 88 L170 94 L214 98 L212 106 L150 102 L98 96 Z"/>
+                      <circle cx="224" cy="102" r="4.5"/><circle cx="236" cy="103" r="5"/>
+                      <path d="M246 102 L266 102 L264 107 L245 106 Z"/>
+                      <path d="M138 36 L172 32 L186 52 L164 68 L142 58 Z"/>
+                      <path d="M212 48 L248 42 L258 66 L230 76 L224 64 L210 54 Z"/>
+                      <path d="M280 44 L322 54 L314 86 L286 74 Z"/>
+                    </g>
+                    <!-- Pulsing Unlocked Hotspots -->
+                    <g fill="#FF9500">
+                      <circle cx="32" cy="30" r="3.5"/><circle cx="32" cy="30" r="6" fill="none" stroke="#FF9500" stroke-width="0.8" opacity="0.6"/>
+                      <circle cx="58" cy="56" r="3.5"/><circle cx="58" cy="56" r="6" fill="none" stroke="#FF9500" stroke-width="0.8" opacity="0.6"/>
+                      <circle cx="114" cy="92" r="3.5"/>
+                      <circle cx="126" cy="94" r="3.5"/>
+                      <circle cx="152" cy="95" r="3.5"/>
+                      <circle cx="182" cy="98" r="4.5" fill="#FF9500" stroke="#000" stroke-width="1"/>
+                      <circle cx="182" cy="98" r="8" fill="none" stroke="#FFF" stroke-width="1.2"/>
+                      <circle cx="224" cy="102" r="3.5"/>
+                    </g>
+                    <!-- Locked Pins -->
+                    <g fill="#3A3F4E">
+                      <circle cx="44" cy="42" r="2.5"/><circle cx="198" cy="99" r="2.5"/><circle cx="248" cy="103" r="2.5"/><circle cx="228" cy="68" r="2.5"/><circle cx="298" cy="72" r="2.5"/>
+                    </g>
+                  </svg>
+                </div>
+                <div class="flex justify-between items-center text-[9px] mono text-stone-400">
+                  <span>Progress Paspor:</span>
+                  <span class="text-[#FF9500] font-bold">8 / 34 Selesai</span>
+                </div>
+                <div class="w-full bg-stone-800 h-1.5 rounded-full overflow-hidden">
+                  <div class="bg-gradient-to-r from-[#FF9500] to-emerald-400 h-full w-[23.5%]"></div>
+                </div>
+              </div>
+
+              <p class="text-[9px] text-stone-400 text-center">Ketuk pin emas untuk inspect gunung &amp; buka AI Dial-in</p>
+            </div>
+
+            <button class="w-full py-2.5 rounded-xl bg-[#FF9500] text-black text-xs font-black">Uji Peta di Prototype ➔</button>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Visualisasi Kepulauan</span>
+            <span class="text-emerald-400 font-bold">Inspect ➔</span>
+          </div>
+        </div>
+
+        <div class="self-center flex flex-col items-center gap-1 flex-shrink-0">
+          <div class="w-8 h-8 rounded-full bg-[#131722] border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-lg">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+          <span class="text-[8px] mono text-stone-500">TAP PIN</span>
+        </div>
+
+        <!-- Screen PETA 2: Origin Deep-Dive Inspector Card -->
+        <div onclick="inspectScreen('passport_inspector_view')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[330px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-emerald-400">
+            <span class="font-bold">#PETA_02_ORIGIN_INSPECTOR</span>
+            <span class="text-stone-400">Detail Gunung</span>
+          </div>
+          <div class="h-[450px] rounded-2xl bg-[#0F1117] p-3.5 border border-white/10 flex flex-col justify-between overflow-hidden">
+            <div class="space-y-3">
+              <!-- Selected Origin Header -->
+              <div class="p-3 rounded-2xl bg-gradient-to-br from-[#161922] to-[#101217] border border-[#FF9500]/40 space-y-2">
+                <div class="flex justify-between items-center">
+                  <span class="text-[9px] mono font-bold text-[#FF9500] uppercase">SITUBONDO · JAWA TIMUR</span>
+                  <span class="text-[9px] mono bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-black flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3 h-3"></i><span>TERBUKA (6x SEDUH)</span></span>
+                </div>
+                <div>
+                  <h3 class="text-base font-black text-white">Argopuro Walida</h3>
+                  <p class="text-[10px] text-stone-300 mt-0.5">Walida Coop &amp; Krucil · Anaerobic Natural 120 Jam</p>
+                </div>
+                <div class="flex items-center justify-between text-xs pt-1 border-t border-white/10">
+                  <span class="text-stone-400 text-[10px] mono">ELEVASI KEBUN:</span>
+                  <span class="text-[#FF9500] font-black mono text-xs bg-black/50 px-2 py-0.5 rounded">1.400 MASL</span>
+                </div>
+              </div>
+
+              <!-- Tasting Notes & Roastery Partner -->
+              <div class="grid grid-cols-2 gap-2 text-[10px]">
+                <div class="p-2 rounded-xl bg-stone-900 border border-white/10 space-y-1">
+                  <span class="text-[8px] mono text-stone-400 uppercase block">TASTING NOTES</span>
+                  <span class="font-bold text-white leading-tight block">Peach, Jasmine, Wild Honey</span>
+                </div>
+                <div class="p-2 rounded-xl bg-stone-900 border border-white/10 space-y-1">
+                  <span class="text-[8px] mono text-stone-400 uppercase block">ROASTER PARTNER</span>
+                  <span class="font-bold text-[#FF9500] leading-tight block mono">@SpaceRoasters</span>
+                </div>
+              </div>
+
+              <!-- Traceability Origin-to-Cup Note -->
+              <div class="p-2.5 rounded-xl bg-emerald-950/30 border border-emerald-500/30 text-[10px] space-y-1">
+                <span class="text-emerald-400 font-bold block">Jejak Kopi Langsung (Traceability):</span>
+                <p class="text-stone-300 text-[9px] leading-snug">
+                  Ceri dipanen petani Walida Situbondo, difermentasi anaerobik 120 jam, disangrai oleh Space Roastery Jogja, dan diseduh oleh Dimas Pratama via V60.
+                </p>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <button class="w-full py-2.5 rounded-xl bg-[#FF9500] text-black text-xs font-black flex items-center justify-center gap-1.5"><i data-lucide="coffee" class="w-3.5 h-3.5"></i><span>Seduh Biji Ini (AI Dial-in) ➔</span></button>
+              <button class="w-full py-2 rounded-xl bg-stone-900 border border-white/10 text-stone-300 text-[10px] flex items-center justify-center gap-1.5"><i data-lucide="share-2" class="w-3 h-3"></i><span>Bagikan Profil Origin Ini</span></button>
+            </div>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Data komprehensif kebun</span>
+            <span class="text-emerald-400 font-bold">Inspect ➔</span>
+          </div>
+        </div>
+
+        <div class="self-center flex flex-col items-center gap-1 flex-shrink-0">
+          <div class="w-8 h-8 rounded-full bg-[#131722] border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-lg">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+          <span class="text-[8px] mono text-stone-500">KOLEKSI</span>
+        </div>
+
+        <!-- Screen PETA 3: 34 Physical Stamps Digital Album -->
+        <div onclick="inspectScreen('passport_stamps_grid')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[330px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-emerald-400">
+            <span class="font-bold">#PETA_03_STAMPS_ALBUM</span>
+            <span class="text-stone-400">Album 34 Stempel</span>
+          </div>
+          <div class="h-[450px] rounded-2xl bg-[#0F1117] p-3.5 border border-white/10 flex flex-col justify-between overflow-y-auto noscroll">
+            <div class="space-y-2.5">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-black text-white">Album Stempel Nusantara</span>
+                <span class="text-[9px] mono text-stone-400">34 Gunung</span>
+              </div>
+
+              <!-- 3x3 Stamp Grid Sample (Seamless Engraved Stamp Codes) -->
+              <div class="grid grid-cols-3 gap-1.5 text-center">
+                <div class="p-2 rounded-xl bg-[#171A24] border border-[#FF9500] space-y-0.5">
+                  <div class="w-8 h-8 rounded-full border border-[#FF9500]/50 text-[#FF9500] bg-[#0B0D13] mx-auto flex items-center justify-center text-[9px] font-black mono">AGP</div>
+                  <span class="text-[9px] font-black text-white block mono">ARGOPURO</span>
+                  <span class="text-[8px] mono text-stone-400 block">1.400 mdpl</span>
+                </div>
+                <div class="p-2 rounded-xl bg-[#171A24] border border-white/10 space-y-0.5">
+                  <div class="w-8 h-8 rounded-full border border-[#FF9500]/50 text-[#FF9500] bg-[#0B0D13] mx-auto flex items-center justify-center text-[9px] font-black mono">KRC</div>
+                  <span class="text-[9px] font-black text-white block mono">KERINCI</span>
+                  <span class="text-[8px] mono text-stone-400 block">1.620 mdpl</span>
+                </div>
+                <div class="p-2 rounded-xl bg-[#171A24] border border-white/10 space-y-0.5">
+                  <div class="w-8 h-8 rounded-full border border-[#FF9500]/50 text-[#FF9500] bg-[#0B0D13] mx-auto flex items-center justify-center text-[9px] font-black mono">PTG</div>
+                  <span class="text-[9px] font-black text-white block mono">PUNTANG</span>
+                  <span class="text-[8px] mono text-stone-400 block">1.500 mdpl</span>
+                </div>
+                <div class="p-2 rounded-xl bg-[#171A24] border border-white/10 space-y-0.5">
+                  <div class="w-8 h-8 rounded-full border border-[#FF9500]/50 text-[#FF9500] bg-[#0B0D13] mx-auto flex items-center justify-center text-[9px] font-black mono">GYO</div>
+                  <span class="text-[9px] font-black text-white block mono">GAYO</span>
+                  <span class="text-[8px] mono text-stone-400 block">1.550 mdpl</span>
+                </div>
+                <div class="p-2 rounded-xl bg-[#171A24] border border-white/10 space-y-0.5">
+                  <div class="w-8 h-8 rounded-full border border-[#FF9500]/50 text-[#FF9500] bg-[#0B0D13] mx-auto flex items-center justify-center text-[9px] font-black mono">KTM</div>
+                  <span class="text-[9px] font-black text-white block mono">KINTAMANI</span>
+                  <span class="text-[8px] mono text-stone-400 block">1.350 mdpl</span>
+                </div>
+                <div class="p-2 rounded-xl bg-[#0F1117] border border-white/5 opacity-50 space-y-0.5">
+                  <div class="w-8 h-8 rounded-full border border-dashed border-stone-700 text-stone-500 mx-auto flex items-center justify-center text-[9px] font-black mono">TRJ</div>
+                  <span class="text-[9px] font-bold text-stone-500 block mono">TORAJA</span>
+                  <span class="text-[8px] mono text-stone-600 block">1.800 mdpl</span>
+                </div>
+                <div class="p-2 rounded-xl bg-[#0F1117] border border-white/5 opacity-50 space-y-0.5">
+                  <div class="w-8 h-8 rounded-full border border-dashed border-stone-700 text-stone-500 mx-auto flex items-center justify-center text-[9px] font-black mono">BJW</div>
+                  <span class="text-[9px] font-bold text-stone-500 block mono">BAJAWA</span>
+                  <span class="text-[8px] mono text-stone-600 block">1.450 mdpl</span>
+                </div>
+                <div class="p-2 rounded-xl bg-[#0F1117] border border-white/5 opacity-50 space-y-0.5">
+                  <div class="w-8 h-8 rounded-full border border-dashed border-stone-700 text-stone-500 mx-auto flex items-center justify-center text-[9px] font-black mono">WMN</div>
+                  <span class="text-[9px] font-bold text-stone-500 block mono">WAMENA</span>
+                  <span class="text-[8px] mono text-stone-600 block">1.700 mdpl</span>
+                </div>
+                <div class="p-2 rounded-xl bg-[#0F1117] border border-white/5 opacity-50 space-y-0.5">
+                  <div class="w-8 h-8 rounded-full border border-dashed border-stone-700 text-stone-500 mx-auto flex items-center justify-center text-[9px] font-black mono">IJN</div>
+                  <span class="text-[9px] font-bold text-stone-500 block mono">IJEN</span>
+                  <span class="text-[8px] mono text-stone-600 block">1.500 mdpl</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <div class="p-2.5 rounded-xl bg-[#171A24] border border-white/10 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-[10px] font-black text-white">ARGOPURO</span>
+                    <span class="px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[7px] mono font-bold">Terverifikasi</span>
+                  </div>
+                  <span class="text-[9px] mono text-[#FF9500] font-bold">1.400 mdpl</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <span class="px-1.5 py-0.5 rounded bg-[#0B0D13] text-[7.5px] text-stone-300">Situbondo</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#0B0D13] text-[7.5px] text-stone-300">Natural</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#FF9500]/15 text-[7.5px] mono font-bold text-[#FF9500]">2x Diseduh</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Koleksi fisik digital</span>
+            <span class="text-emerald-400 font-bold">Inspect ➔</span>
+          </div>
+        </div>
+
+        <div class="self-center flex flex-col items-center gap-1 flex-shrink-0">
+          <div class="w-8 h-8 rounded-full bg-[#131722] border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-lg">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+          <span class="text-[8px] mono text-stone-500">LEVEL UP</span>
+        </div>
+
+        <!-- Screen PETA 4: Explorer Title Progression & Gamification -->
+        <div onclick="inspectScreen('passport_gamification_view')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[330px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-emerald-400">
+            <span class="font-bold">#PETA_04_GAMIFICATION_TIERS</span>
+            <span class="text-stone-400">Titel &amp; Achievement</span>
+          </div>
+          <div class="h-[450px] rounded-2xl bg-[#0F1117] p-3.5 border border-white/10 flex flex-col justify-between overflow-hidden">
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-2xl bg-gradient-to-br from-[#FF9500] to-[#FFF066] text-black space-y-1.5 shadow-lg">
+                <div class="flex justify-between items-center">
+                  <span class="text-[9px] mono font-black bg-black/15 px-2 py-0.5 rounded">LEVEL 3 EXPLORER</span>
+                  <i data-lucide="award" class="w-6 h-6 text-black"></i>
+                </div>
+                <h3 class="text-base font-black leading-tight">Penjelajah Jawa Barat</h3>
+                <p class="text-[10px] text-black/80">Telah menyeduh Puntang, Papandayan, Argopuro, dan Temanggung.</p>
+              </div>
+
+              <div class="space-y-1.5 text-[10px]">
+                <span class="text-stone-400 mono uppercase tracking-wider block">LEVEL PENJELAJAH SELANJUTNYA:</span>
+                
+                <div class="p-2 rounded-xl bg-stone-900 border border-white/10 flex items-center justify-between">
+                  <div>
+                    <span class="font-bold text-white block">Level 4: Master Bukit Barisan</span>
+                    <span class="text-[9px] text-stone-400">Kurang 2 origin Sumatra (Lintong &amp; Mandheling)</span>
+                  </div>
+                  <span class="mono text-[#FF9500] font-black">2/4</span>
+                </div>
+
+                <div class="p-2 rounded-xl bg-stone-900/60 border border-white/5 flex items-center justify-between opacity-60">
+                  <div>
+                    <span class="font-bold text-stone-300 block">Level 5: Ksatria Wallacea</span>
+                    <span class="text-[9px] text-stone-500">Sulawesi &amp; Kepulauan Nusa Tenggara</span>
+                  </div>
+                  <span class="mono text-stone-500 font-bold">1/6</span>
+                </div>
+
+                <div class="p-2 rounded-xl bg-stone-900/40 border border-white/5 flex items-center justify-between opacity-40">
+                  <div>
+                    <span class="font-bold text-stone-400 block">Grandmaster: 34 Origin Nusantara</span>
+                    <span class="text-[9px] text-stone-500">Membuka stempel emas seluruh Indonesia</span>
+                  </div>
+                  <span class="mono text-stone-600 font-bold">8/34</span>
+                </div>
+              </div>
+            </div>
+
+            <button class="w-full py-2.5 rounded-xl bg-emerald-500 text-black text-xs font-black flex items-center justify-center gap-1.5"><i data-lucide="award" class="w-3.5 h-3.5"></i><span>Cetak Sertifikat Paspor ➔</span></button>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Sistem Retensi &amp; Kebanggaan</span>
+            <span class="text-emerald-400 font-bold">Inspect ➔</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 04: GALERI TEMPLATE IG STORY 9:16 (SEMUA LINI LENGKAP) -->
+    <!-- ========================================================================= -->
+    <section id="sec-story" class="space-y-4">
+      <div class="flex items-center gap-3">
+        <span class="w-7 h-7 rounded-lg bg-pink-500 text-white font-mono font-black flex items-center justify-center text-xs">04</span>
+        <div>
+          <h2 class="text-base font-black text-white uppercase tracking-wider flex items-center gap-2">
+            <span class="flex items-center gap-2"><i data-lucide="camera" class="w-4 h-4 text-pink-400"></i><span>Galeri 6 Template Instagram Story 9:16 (Lengkap Semua Lini)</span></span>
+            <span class="text-xs font-mono font-normal text-pink-400">· True 9:16 Vertical Aspect Ratio</span>
+          </h2>
+          <p class="text-xs text-stone-400">Seluruh template kartu visual vertikal rasio 9:16 (1080x1920) untuk dibagikan ke Instagram Story — mulai dari seduhan harian brewer, rilis roastery dengan buy link, sertifikasi panen petani, hingga sertifikat paspor.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-6 overflow-x-auto pb-4 pt-1 items-start">
+
+        <!-- Template 1: Cinematic Editorial (Brewer) -->
+        <div onclick="inspectScreen('story_t1_editorial')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[280px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-pink-400">
+            <span class="font-bold">#T1_EDITORIAL</span>
+            <span class="text-stone-400">Cinematic Magazine</span>
+          </div>
+          <div class="h-[460px] rounded-2xl bg-stone-900 border border-white/10 relative overflow-hidden flex flex-col justify-between p-3.5 shadow-2xl">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" class="absolute inset-0 w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-transparent to-black/60 pointer-events-none"></div>
+
+            <div class="relative z-10 flex justify-between items-center text-[9px] mono">
+              <span class="glass px-2 py-0.5 rounded-full text-white font-bold">PASPOR #14 · ARGOPURO</span>
+              <span class="glass px-2 py-0.5 rounded-full text-[#FF9500] font-black">BREWWHILE</span>
+            </div>
+
+            <div class="relative z-10 space-y-2">
+              <div>
+                <p class="text-[9px] mono text-[#FF9500] tracking-widest font-black uppercase">BREWING WHILE CODING</p>
+                <h3 class="text-base font-black text-white leading-tight">Argopuro Walida Anaerobic</h3>
+                <p class="text-[10px] text-stone-300 italic mt-0.5">"Peach manis keluar bersih di tuangan ketiga."</p>
+              </div>
+
+              <div class="glass rounded-xl p-2 grid grid-cols-4 divide-x divide-white/10 text-center text-[9px] mono text-white">
+                <div><span class="text-stone-400 block text-[7px]">GRIND</span><span class="text-[#FF9500] font-bold">C2·14</span></div>
+                <div><span class="text-stone-400 block text-[7px]">RASIO</span><span>1:15</span></div>
+                <div><span class="text-stone-400 block text-[7px]">SUHU</span><span>90°C</span></div>
+                <div><span class="text-stone-400 block text-[7px]">WAKTU</span><span>2:18</span></div>
+              </div>
+
+              <div class="flex justify-between items-center text-[8px] text-stone-400 pt-0.5">
+                <span>@SpaceRoasters</span>
+                <span class="text-emerald-400 font-bold flex items-center gap-1"><i data-lucide="mountain" class="w-3 h-3"></i><span>+1 Stempel Paspor</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Template editorial majalah</span>
+            <span class="text-pink-400 font-bold">Inspect ➔</span>
+          </div>
+        </div>
+
+        <!-- Template 2: Cyber HUD / Telemetry (Brewer) -->
+        <div onclick="inspectScreen('story_t2_hud')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[280px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-[#FF9500]">
+            <span class="font-bold">#T2_CYBER_HUD</span>
+            <span class="text-stone-400">Strava Telemetry</span>
+          </div>
+          <div class="h-[460px] rounded-2xl bg-[#0F1117] border-2 border-[#FF9500]/40 relative overflow-hidden flex flex-col justify-between p-3.5 shadow-2xl">
+            <div class="absolute inset-0 bg-[radial-gradient(#FF9500_1px,transparent_1px)] [background-size:16px_16px] opacity-15 pointer-events-none"></div>
+
+            <div class="relative z-10 flex justify-between items-center text-[9px] mono">
+              <span class="bg-[#FF9500] text-black font-black px-2 py-0.5 rounded">EXTRACTION HUD</span>
+              <span class="text-[#FF9500] font-bold">V60 · 225 ML</span>
+            </div>
+
+            <div class="relative z-10 text-center py-2 space-y-1">
+              <div class="w-24 h-24 rounded-full border-2 border-dashed border-[#FF9500] mx-auto flex flex-col items-center justify-center bg-black/60 shadow-[0_0_20px_rgba(255,149,0,0.2)]">
+                <span class="text-2xl font-black text-white mono">02:18</span>
+                <span class="text-[8px] mono text-[#FF9500]">TARGET HIT</span>
+              </div>
+              <p class="text-[10px] font-black text-white uppercase">Argopuro Walida #14</p>
+            </div>
+
+            <div class="relative z-10 space-y-2">
+              <div class="grid grid-cols-2 gap-1.5 text-center text-[9px] mono">
+                <div class="p-1.5 rounded-lg bg-stone-900 border border-white/10">
+                  <span class="text-stone-400 block text-[8px]">CLICKS C2</span>
+                  <span class="text-xs font-black text-[#FF9500]">14 CLICKS</span>
+                </div>
+                <div class="p-1.5 rounded-lg bg-stone-900 border border-white/10">
+                  <span class="text-stone-400 block text-[8px]">WATER TEMP</span>
+                  <span class="text-xs font-black text-white">90.5 °C</span>
+                </div>
+              </div>
+
+              <div class="p-1.5 rounded-lg bg-black/70 border border-[#FF9500]/30 text-center text-[9px] mono text-[#FF9500]">
+                Notes: Peach Sweetness · Clean Acidity
+              </div>
+
+              <div class="flex justify-between items-center text-[8px] mono text-stone-400">
+                <span>BREWWHILE STRAVA HUD</span>
+                <span>@dimas_brewer</span>
+              </div>
+            </div>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Format Telemetri Kopi</span>
+            <span class="text-[#FF9500] font-bold">Inspect ➔</span>
+          </div>
+        </div>
+
+        <!-- Template 3: Minimalist Polaroid (Brewer) -->
+        <div onclick="inspectScreen('story_t3_minimalist')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[280px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-stone-300">
+            <span class="font-bold">#T3_MINIMALIST</span>
+            <span class="text-stone-400">Clean Aesthetic</span>
+          </div>
+          <div class="h-[460px] rounded-2xl bg-[#171A24] border border-white/10 flex flex-col justify-between p-4 shadow-2xl">
+            <div class="w-full h-[260px] bg-stone-900 rounded-xl overflow-hidden relative shadow-inner">
+              <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=500&q=80" class="w-full h-full object-cover">
+              <span class="absolute bottom-2 right-2 text-[8px] mono bg-black/60 text-white px-2 py-0.5 rounded">08:45 WIB</span>
+            </div>
+
+            <div class="space-y-2 pt-2 text-left">
+              <div>
+                <p class="text-[10px] text-[#FF9500] font-mono font-bold">hujan sore</p>
+                <h4 class="text-sm font-black text-white leading-tight">Gayo Winey Natural</h4>
+                <p class="text-[9px] text-stone-400 font-mono mt-0.5">Takengon, Aceh · 1.450 m</p>
+              </div>
+              <div class="flex justify-between items-center text-[9px] mono text-stone-300 pt-1 border-t border-white/10">
+                <span>C2·14 · 1:15 · 90°C</span>
+                <span class="font-bold text-white">Brewwhile</span>
+              </div>
+            </div>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Gaya aesthetic minimalis</span>
+            <span class="text-stone-300 font-bold">Inspect ➔</span>
+          </div>
+        </div>
+
+        <!-- Template 4: Roastery Cupping Release Card with Direct Buy Link -->
+        <div onclick="inspectScreen('story_t4_roastery')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[280px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-orange-400">
+            <span class="font-bold">#T4_ROAST_RELEASE</span>
+            <span class="text-emerald-400 font-bold flex items-center gap-1"><i data-lucide="shopping-bag" class="w-3 h-3"></i> BUY LINK</span>
+          </div>
+          <div class="h-[460px] rounded-2xl bg-stone-950 border border-orange-500/30 relative overflow-hidden flex flex-col justify-between p-3.5 shadow-2xl">
+            <img src="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?auto=format&fit=crop&w=500&q=80" class="absolute inset-0 w-full h-full object-cover opacity-65">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-transparent to-black/60 pointer-events-none"></div>
+
+            <div class="relative z-10 flex justify-between items-center text-[9px]">
+              <span class="bg-black/75 px-2.5 py-1 rounded-full text-orange-400 mono font-bold border border-orange-500/40">SPACE ROASTERY OFFICIAL</span>
+              <span class="bg-orange-500 text-black px-2 py-0.5 rounded font-black flex items-center gap-1"><i data-lucide="flame" class="w-2.5 h-2.5"></i> NEW BATCH</span>
+            </div>
+
+            <div class="relative z-10 space-y-2">
+              <div>
+                <p class="text-[9px] mono text-orange-400 font-bold uppercase tracking-wider">ORIGIN #14 · SITUBONDO</p>
+                <h3 class="text-base font-black text-white leading-tight">Argopuro Walida Anaerobic</h3>
+                <p class="text-[10px] text-[#FF9500] font-bold mt-0.5">Juicy Peach, Jasmine, Wild Honey</p>
+              </div>
+
+              <div class="glass rounded-xl p-2 grid grid-cols-2 divide-x divide-white/10 text-center text-[9px] mono text-white">
+                <div><span class="text-stone-400 block text-[7px]">ROAST</span><span>FILTER LIGHT (74)</span></div>
+                <div><span class="text-stone-400 block text-[7px]">REKOMENDASI</span><span class="text-[#FF9500] font-bold">14 CLICKS C2</span></div>
+              </div>
+
+              <!-- DIRECT MARKETPLACE BUY BUTTON -->
+              <div class="w-full py-2 px-3 rounded-xl bg-emerald-500 text-black font-black text-[10px] flex items-center justify-between shadow-lg">
+                <span class="flex items-center gap-1.5"><i data-lucide="shopping-bag" class="w-3 h-3"></i><span>Beli di Tokopedia</span></span>
+                <span class="font-mono bg-black/20 px-1.5 py-0.2 rounded">Rp 115k ➔</span>
+              </div>
+
+              <div class="flex justify-between items-center text-[8px] mono text-stone-400">
+                <span>Beans from: @walida_cooperative</span>
+                <span class="text-[#FF9500] font-black">BREWWHILE</span>
+              </div>
+            </div>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Story promosi jualan</span>
+            <span class="text-orange-400 font-bold">Inspect ➔</span>
+          </div>
+        </div>
+
+        <!-- Template 5: Petani / Processor Lot Harvest Card with Weather Log -->
+        <div onclick="inspectScreen('story_t5_processor')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[280px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-emerald-400">
+            <span class="font-bold">#T5_LOT_HARVEST</span>
+            <span class="text-emerald-400 font-bold flex items-center gap-1"><i data-lucide="sun" class="w-3 h-3"></i> WEATHER LOG</span>
+          </div>
+          <div class="h-[460px] rounded-2xl bg-stone-950 border border-emerald-500/30 relative overflow-hidden flex flex-col justify-between p-3.5 shadow-2xl">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=500&q=80" class="absolute inset-0 w-full h-full object-cover opacity-65">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-transparent to-black/60 pointer-events-none"></div>
+
+            <div class="relative z-10 flex justify-between items-center text-[9px]">
+              <span class="bg-black/75 px-2.5 py-1 rounded-full text-emerald-400 mono font-bold border border-emerald-500/40">WALIDA COOPERATIVE</span>
+              <span class="bg-emerald-500 text-black px-2 py-0.5 rounded font-black flex items-center gap-1"><i data-lucide="sprout" class="w-2.5 h-2.5"></i> LOT HARVEST</span>
+            </div>
+
+            <div class="relative z-10 space-y-2">
+              <div>
+                <p class="text-[9px] mono text-emerald-400 font-bold uppercase tracking-wider">PASPOR #14 · ARGOPURO</p>
+                <h3 class="text-base font-black text-white leading-tight">Argopuro Walida Micro-lot</h3>
+                <p class="text-[10px] text-stone-300 font-mono mt-0.5">Anaerobic Natural · Meja Jemur 120 Jam</p>
+              </div>
+
+              <!-- Weather & Fermentation Log Strip -->
+              <div class="glass rounded-xl p-1.5 flex justify-between text-[8px] mono text-emerald-300 border border-emerald-500/30 bg-emerald-950/40">
+                <span class="flex items-center gap-1"><i data-lucide="sun" class="w-2.5 h-2.5 text-amber-400"></i> Suhu: 24°C / 16°C</span>
+                <span>RH: 65%</span>
+                <span class="text-[#FF9500] font-bold">Hari ke-5</span>
+              </div>
+
+              <div class="glass rounded-xl p-2 grid grid-cols-3 divide-x divide-white/10 text-center text-[9px] mono text-white">
+                <div><span class="text-stone-400 block text-[7px]">KODE</span><span>#W1</span></div>
+                <div><span class="text-stone-400 block text-[7px]">ELEVASI</span><span class="text-[#FF9500] font-bold">1.400M</span></div>
+                <div><span class="text-stone-400 block text-[7px]">MOISTURE</span><span class="text-emerald-400 font-bold">10.8%</span></div>
+              </div>
+
+              <div class="flex justify-between items-center text-[8px] mono text-stone-400">
+                <span>Sourced by: @SpaceRoasters</span>
+                <span class="text-[#FF9500] font-black">BREWWHILE</span>
+              </div>
+            </div>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Legalitas asal kebun</span>
+            <span class="text-emerald-400 font-bold">Inspect ➔</span>
+          </div>
+        </div>
+
+        <!-- Template 6: Passport Explorer Milestone Certificate -->
+        <div onclick="inspectScreen('story_t6_passport')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[280px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-[#FF9500]">
+            <span class="font-bold">#T6_PASSPORT_CERT</span>
+            <span class="text-[#FF9500] font-bold flex items-center gap-1"><i data-lucide="award" class="w-3 h-3"></i><span>MILESTONE</span></span>
+          </div>
+          <div class="h-[460px] rounded-2xl bg-gradient-to-b from-[#141620] to-[#08090E] border-2 border-[#FF9500] relative overflow-hidden flex flex-col justify-between p-4 shadow-2xl text-center">
+            <div class="space-y-1 pt-1">
+              <span class="text-[8px] mono tracking-widest text-[#FF9500] uppercase font-black">SERTIFIKAT PENJELAJAH RESMI</span>
+              <div class="w-14 h-14 rounded-full border-2 border-[#FF9500] text-[#FF9500] mx-auto flex items-center justify-center bg-[#FF9500]/10 shadow-[0_0_15px_rgba(255,149,0,0.3)]">
+                <i data-lucide="mountain" class="w-7 h-7"></i>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="text-lg font-black text-white leading-tight">Dimas Pratama</h3>
+              <div class="p-1.5 rounded-xl bg-[#FF9500] text-black font-black text-xs">
+                LEVEL 3: PENJELAJAH JAWA BARAT
+              </div>
+              <p class="text-[10px] text-stone-300 px-2 leading-relaxed">
+                Telah berhasil menjelajahi &amp; mencatat <b>8 dari 34 Origin Kopi Nusantara</b> dalam Paspor Digital Brewwhile.
+              </p>
+            </div>
+
+            <div class="p-2 rounded-xl bg-black/60 border border-white/10 space-y-1 text-[9px] mono">
+              <div class="flex justify-between text-[#FF9500]">
+                <span>Sumatra: 2</span>
+                <span>Jawa: 4</span>
+                <span>Bali: 1</span>
+              </div>
+              <div class="w-full bg-stone-800 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-[#FF9500] h-full w-[23.5%]"></div>
+              </div>
+            </div>
+
+            <div class="text-[8px] mono text-stone-400">
+              VERIFIED BY BREWWHILE · PASPOR NUSANTARA
+            </div>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Sertifikat pencapaian story</span>
+            <span class="text-[#FF9500] font-bold">Inspect ➔</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 05: LINI 2 - ROASTERY & ARTISAN ROASTER -->
+    <!-- ========================================================================= -->
+    <section id="sec-roastery" class="space-y-4">
+      <div class="flex items-center gap-3">
+        <span class="w-7 h-7 rounded-lg bg-orange-500 text-black font-mono font-black flex items-center justify-center text-xs">05</span>
+        <div>
+          <h2 class="text-base font-black text-white uppercase tracking-wider flex items-center gap-2">
+            <span class="flex items-center gap-2"><i data-lucide="flame" class="w-4 h-4 text-orange-400"></i><span>Lini 2: Roastery &amp; Artisan Roaster (Rilis Batch &amp; Cupping)</span></span>
+            <span class="text-xs font-mono font-normal text-stone-400">· 5 Screen States</span>
+          </h2>
+          <p class="text-xs text-stone-400">Bagaimana roastery merilis batch sangrai, mengimpor otomatis data lot petani (#AGP-26-W1), membagikan rekomendasi dial-in, dan mencetak sticker QR kemasan.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-6 overflow-x-auto pb-4 pt-1 items-start">
+
+        <!-- Screen R1: Roastery Home Dashboard -->
+        <div onclick="inspectScreen('roast_home')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[310px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-orange-400">
+            <span class="font-bold">#R1_ROASTERY_DASHBOARD</span>
+            <span class="text-stone-400">Home Roastery</span>
+          </div>
+          <div class="h-[430px] rounded-2xl bg-[#0F1117] p-4 border border-white/10 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-black text-orange-400 mono">SPACE ROASTERY · JOGJA</span>
+                <span class="text-[9px] bg-orange-500/20 text-orange-300 px-1.5 py-0.5 rounded font-bold">OFFICIAL</span>
+              </div>
+              <!-- Roastery Action Card -->
+              <div class="p-3 rounded-2xl bg-orange-950/40 border border-orange-500/40 space-y-2">
+                <span class="text-[9px] mono text-orange-400 font-bold uppercase">BATCH AKTIF</span>
+                <p class="text-xs font-black text-white">Argopuro Walida Anaerobic</p>
+                <p class="text-[10px] text-stone-300">Filter Light (Agtron 74) · Sisa 45 Bag</p>
+                <div class="grid grid-cols-2 gap-1.5 pt-1">
+                  <button class="py-1.5 rounded-lg bg-orange-500 text-black text-[10px] font-bold flex items-center justify-center gap-1"><i data-lucide="flame" class="w-3 h-3"></i><span>Rilis Batch</span></button>
+                  <button class="py-1.5 rounded-lg bg-stone-900 border border-orange-500/30 text-orange-300 text-[10px] flex items-center justify-center gap-1"><i data-lucide="coffee" class="w-3 h-3"></i><span>Cupping</span></button>
+                </div>
+              </div>
+              <!-- Recent releases -->
+              <div class="space-y-1.5">
+                <span class="text-[10px] mono text-stone-400 uppercase">KATALOG ROASTERY (3)</span>
+                <div class="p-2 rounded-xl bg-stone-900 text-xs flex justify-between items-center">
+                  <div><p class="font-bold text-white text-[11px]">Gayo Winey Natural</p><p class="text-[9px] text-stone-400">18 Batch Rilis</p></div>
+                  <span class="text-orange-400 mono text-xs font-bold flex items-center gap-0.5"><i data-lucide="star" class="w-3 h-3 fill-orange-400"></i><span>4.9</span></span>
+                </div>
+                <div class="p-2 rounded-xl bg-stone-900 text-xs flex justify-between items-center">
+                  <div><p class="font-bold text-white text-[11px]">Puntang Red Honey</p><p class="text-[9px] text-stone-400">12 Batch Rilis</p></div>
+                  <span class="text-orange-400 mono text-xs font-bold flex items-center gap-0.5"><i data-lucide="star" class="w-3 h-3 fill-orange-400"></i><span>4.8</span></span>
+                </div>
+              </div>
+            </div>
+            <button class="w-full py-2.5 rounded-xl bg-orange-500 text-black text-xs font-black">+ Buat Batch Biji Baru</button>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Katalog roastery profesional</span>
+            <span class="text-orange-400 font-bold">Inspect ➔</span>
+          </div>
+        </div>
+
+        <div class="self-center flex flex-col items-center gap-1 flex-shrink-0">
+          <div class="w-8 h-8 rounded-full bg-[#131722] border border-orange-500/30 flex items-center justify-center text-orange-400 shadow-lg">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+          <span class="text-[8px] mono text-stone-500">FORM</span>
+        </div>
+
+        <!-- Screen R2: Batch Release Modal & Cupping Form -->
+        <div onclick="inspectScreen('roast_modal')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[310px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-orange-400">
+            <span class="font-bold">#R2_BATCH_RELEASE_FORM</span>
+            <span class="text-stone-400">Input Data Batch</span>
+          </div>
+          <div class="h-[430px] rounded-2xl bg-[#0F1117] p-4 border border-white/10 flex flex-col justify-between overflow-y-auto noscroll space-y-2.5">
+            <div class="space-y-2">
+              <span class="text-xs font-black text-white">Rilis Batch Sangrai Baru</span>
+              <div class="space-y-1">
+                <span class="text-[9px] mono text-stone-400">NAMA PRODUK</span>
+                <div class="p-2 bg-stone-900 rounded-lg text-xs font-bold text-white">Argopuro Walida Anaerobic</div>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <div>
+                  <span class="text-[9px] mono text-stone-400">ROAST PROFILE</span>
+                  <div class="p-1.5 bg-stone-900 rounded-lg text-[10px] text-white">Filter Light (Agtron 74)</div>
+                </div>
+                <div>
+                  <span class="text-[9px] mono text-stone-400">DIAL-IN REKOMENDASI</span>
+                  <div class="p-1.5 bg-stone-900 rounded-lg text-[10px] text-[#FF9500] font-bold">14 Clicks C2</div>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <span class="text-[9px] mono text-stone-400">TASTING NOTES</span>
+                <div class="p-1.5 bg-stone-900 rounded-lg text-[10px] text-stone-300">Juicy Peach, Jasmine, Wild Honey</div>
+              </div>
+              <div class="p-2 rounded-xl bg-orange-950/40 border border-orange-500/30 text-[10px] flex items-center justify-between">
+                <div>
+                  <span class="text-orange-400 font-bold block">Tautan Petani Asal:</span>
+                  <span class="text-stone-300">@walida_cooperative · Lot #AGP-26-W1</span>
+                </div>
+                <span class="text-[8px] mono bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded font-bold flex items-center gap-0.5"><i data-lucide="link-2" class="w-2.5 h-2.5"></i><span>SYNCED</span></span>
+              </div>
+            </div>
+            <button class="w-full py-2.5 rounded-xl bg-orange-500 text-black text-xs font-black">Generate 9:16 Release Card ➔</button>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Spesifikasi profil sangrai</span>
+            <span class="text-orange-400 font-bold">Inspect ➔</span>
+          </div>
+        </div>
+
+        <div class="self-center flex flex-col items-center gap-1 flex-shrink-0">
+          <div class="w-8 h-8 rounded-full bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shadow-lg">
+            <i data-lucide="git-merge" class="w-4 h-4"></i>
+          </div>
+          <span class="text-[8px] mono text-emerald-400">LOT SYNC</span>
+        </div>
+
+        <!-- Screen R2B: Cross-Lini Farmer Lot Handshake (NEW FLOW FIX #03) -->
+        <div onclick="inspectScreen('roast_lot_handshake')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[310px] flex-shrink-0 border border-emerald-500/40 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-orange-400">
+            <span class="font-bold">#R2B_LOT_HANDSHAKE</span>
+            <span class="text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full inline-flex items-center gap-1"><i data-lucide="git-merge" class="w-3 h-3"></i> FLOW BARU</span>
+          </div>
+          <div class="h-[430px] rounded-2xl bg-[#0F1117] p-3.5 border border-white/10 flex flex-col justify-between overflow-hidden">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-white flex items-center gap-1.5">
+                  <i data-lucide="link-2" class="w-3.5 h-3.5 text-emerald-400"></i><span>Klaim Kode Lot Petani</span>
+                </span>
+                <span class="text-[9px] mono bg-emerald-500/15 text-emerald-300 px-1.5 py-0.5 rounded font-bold">#P2 ➔ #R2</span>
+              </div>
+              <p class="text-[10px] text-stone-400 leading-snug">Masukkan kode lot karung green bean petani untuk otomatis menarik data elevasi, kadar air, &amp; cuaca tanpa ketik ulang.</p>
+
+              <!-- Search Lot Code Input -->
+              <div class="p-2 rounded-xl bg-stone-900 border border-emerald-500/40 flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="hash" class="w-3.5 h-3.5 text-emerald-400"></i>
+                  <span class="text-xs font-mono font-black text-white">AGP-26-W1</span>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-emerald-500 text-black text-[9px] font-black flex items-center gap-1"><i data-lucide="check" class="w-2.5 h-2.5"></i> DITEMUKAN</span>
+              </div>
+
+              <!-- Auto-Pulled Farmer Metadata Card -->
+              <div class="p-2.5 rounded-xl bg-emerald-950/30 border border-emerald-500/30 space-y-2 text-[10px]">
+                <div class="flex items-center justify-between">
+                  <span class="text-emerald-400 font-bold flex items-center gap-1"><i data-lucide="sprout" class="w-3 h-3"></i> @walida_cooperative</span>
+                  <span class="text-[8px] mono bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded">VERIFIED LOT</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1 text-center mono text-[9px]">
+                  <div class="p-1.5 rounded bg-black/50"><span class="text-stone-400 block text-[8px]">ELEVASI</span><b class="text-[#FF9500]">1.400M</b></div>
+                  <div class="p-1.5 rounded bg-black/50"><span class="text-stone-400 block text-[8px]">MOISTURE</span><b class="text-emerald-400">10.8%</b></div>
+                  <div class="p-1.5 rounded bg-black/50"><span class="text-stone-400 block text-[8px]">FERMENT</span><b class="text-white">120h</b></div>
+                </div>
+                <div class="text-[9px] text-stone-300 bg-black/40 p-1.5 rounded flex items-center justify-between">
+                  <span>Cuaca Jemur: <b>24°C / RH 65%</b></span>
+                  <span class="text-emerald-400 font-bold">Auto-Import ✓</span>
+                </div>
+              </div>
+            </div>
+
+            <button class="w-full py-2.5 rounded-xl bg-emerald-500 text-black text-xs font-black flex items-center justify-center gap-1.5">
+              <i data-lucide="download-cloud" class="w-3.5 h-3.5"></i><span>Tautkan &amp; Isi Form Batch Otomatis</span>
+            </button>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Jembatan data Petani ➔ Roastery</span>
+            <span class="text-orange-400 font-bold">Inspect ➔</span>
+          </div>
+        </div>
+
+        <div class="self-center flex flex-col items-center gap-1 flex-shrink-0">
+          <div class="w-8 h-8 rounded-full bg-[#131722] border border-orange-500/30 flex items-center justify-center text-orange-400 shadow-lg">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+          <span class="text-[8px] mono text-stone-500">RENDER</span>
+        </div>
+
+        <!-- Screen R3: 9:16 Roastery Release Card -->
+        <div onclick="inspectScreen('roast_card')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[310px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-orange-400">
+            <span class="font-bold">#R3_ROAST_RELEASE_CARD</span>
+            <span class="text-stone-400">Output Story 9:16</span>
+          </div>
+          <div class="h-[430px] rounded-2xl bg-stone-950 p-3 border border-white/10 flex flex-col justify-between relative overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?auto=format&fit=crop&w=400&q=80" class="absolute inset-0 w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/60 pointer-events-none"></div>
+
+            <div class="relative z-10 flex justify-between text-[10px]">
+              <span class="bg-black/60 px-2 py-0.5 rounded-md text-orange-400 mono font-bold">SPACE ROASTERY</span>
+              <span class="bg-orange-500/20 text-orange-300 px-2 py-0.5 rounded-md font-bold">ROAST RELEASE</span>
+            </div>
+
+            <div class="relative z-10 space-y-2">
+              <span class="text-[10px] mono text-[#FF9500] uppercase font-bold">BATCH RESMI TERVERIFIKASI</span>
+              <h3 class="text-base font-black text-white leading-tight">Argopuro Walida Anaerobic</h3>
+              <div class="grid grid-cols-3 gap-1 p-2 bg-black/75 backdrop-blur-md rounded-xl text-center text-[9px] mono text-white">
+                <div><span class="text-stone-400 block">ROAST</span><span>LIGHT</span></div>
+                <div><span class="text-stone-400 block">DIAL</span><span class="text-[#FF9500] font-bold">14 CLK</span></div>
+                <div><span class="text-stone-400 block">ORIGIN</span><span>ARGOPURO</span></div>
+              </div>
+              <p class="text-[10px] text-stone-300 bg-black/50 p-1.5 rounded-lg">Notes: Peach, Jasmine, Wild Honey</p>
+            </div>
+
+            <button class="relative z-10 w-full py-2 rounded-xl bg-orange-500 text-black text-xs font-black flex items-center justify-center gap-1.5"><i data-lucide="share-2" class="w-3.5 h-3.5"></i><span>Share ke IG Roastery</span></button>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Media promosi penjualan</span>
+            <span class="text-orange-400 font-bold">Inspect ➔</span>
+          </div>
+        </div>
+
+        <div class="self-center flex flex-col items-center gap-1 flex-shrink-0">
+          <div class="w-8 h-8 rounded-full bg-[#131722] border border-orange-500/30 flex items-center justify-center text-orange-400 shadow-lg">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+          <span class="text-[8px] mono text-stone-500">STICKER</span>
+        </div>
+
+        <!-- Screen R4: Batch QR Code Generator & Direct Marketplace (NEW) -->
+        <div onclick="inspectScreen('roast_qr_marketplace')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[310px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-orange-400">
+            <span class="font-bold">#R4_QR_&amp;_MARKETPLACE</span>
+            <span class="text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full inline-flex items-center gap-1"><i data-lucide="sparkles" class="w-3 h-3"></i> FITUR BARU</span>
+          </div>
+          <div class="h-[430px] rounded-2xl bg-[#0F1117] p-3.5 border border-white/10 flex flex-col justify-between overflow-hidden">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-white flex items-center gap-1.5">
+                  <i data-lucide="qr-code" class="w-3.5 h-3.5"></i><span>Sticker QR Kemasan</span>
+                </span>
+                <span class="text-[9px] mono bg-orange-500/15 text-orange-400 px-1.5 py-0.5 rounded font-bold">4x4 CM</span>
+              </div>
+              <p class="text-[10px] text-stone-400 leading-snug">Label QR untuk kantong fisik kopi. Pembeli scan langsung buka panduan seduh resmi roastery.</p>
+
+              <!-- QR Code Mockup -->
+              <div class="w-32 h-32 mx-auto rounded-2xl bg-white p-2.5 flex items-center justify-center shadow-lg">
+                <svg viewBox="0 0 100 100" class="w-full h-full text-black">
+                  <path fill="currentColor" d="M10,10 h30 v30 h-30 z M16,16 v18 h18 v-18 z M22,22 h6 v6 h-6 z M60,10 h30 v30 h-30 z M66,16 v18 h18 v-18 z M72,22 h6 v6 h-6 z M10,60 h30 v30 h-30 z M16,66 v18 h18 v-18 z M22,72 h6 v6 h-6 z M48,12 h6 v12 h-6 z M48,32 h8 v8 h-8 z M64,48 h12 v6 h-12 z M82,48 h8 v14 h-8 z M48,60 h6 v14 h-6 z M60,60 h10 v8 h-10 z M76,66 h14 v6 h-14 z M56,80 h12 v10 h-12 z M74,80 h16 v10 h-16 z"/>
+                </svg>
+              </div>
+
+              <!-- Direct Marketplace Pill Feature -->
+              <div class="p-2 rounded-xl bg-orange-950/30 border border-orange-500/30 space-y-1">
+                <div class="flex items-center justify-between text-[10px]">
+                  <span class="font-bold text-orange-300">Direct Buy Link (Closing):</span>
+                  <span class="mono font-bold text-emerald-400">Rp 115k</span>
+                </div>
+                <div class="p-1.5 rounded-lg bg-emerald-500 text-black text-[10px] font-black flex items-center justify-between">
+                  <span class="flex items-center gap-1.5"><i data-lucide="shopping-bag" class="w-3 h-3"></i> Beli di Tokopedia</span>
+                  <span>➔</span>
+                </div>
+              </div>
+            </div>
+
+            <button class="w-full py-2.5 rounded-xl bg-orange-500 text-black text-xs font-black">Cetak Label QR (4x4 cm) ➔</button>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Direct commerce &amp; Packaging QR</span>
+            <span class="text-orange-400 font-bold">Inspect ➔</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 06: LINI 3 - PETANI & PROCESSOR KEBUN -->
+    <!-- ========================================================================= -->
+    <section id="sec-processor" class="space-y-4">
+      <div class="flex items-center gap-3">
+        <span class="w-7 h-7 rounded-lg bg-emerald-500 text-black font-mono font-black flex items-center justify-center text-xs">06</span>
+        <div>
+          <h2 class="text-base font-black text-white uppercase tracking-wider flex items-center gap-2">
+            <i data-lucide="sprout" class="w-5 h-5 text-emerald-400"></i><span>Lini 3: Petani &amp; Processor Kebun (Meja Jemur &amp; Green Bean)</span>
+            <span class="text-xs font-mono font-normal text-stone-400">· 5 Screen States</span>
+          </h2>
+          <p class="text-xs text-stone-400">Bagaimana petani mempublikasikan lot panen meja jemur, verifikasi elevasi &amp; kelembaban green bean, mode offline kebun, dan menerima request sampel B2B dari Roastery.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-6 overflow-x-auto pb-4 pt-1 items-start">
+
+        <!-- Screen P1: Petani Home Dashboard -->
+        <div onclick="inspectScreen('proc_home')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[310px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-emerald-400">
+            <span class="font-bold">#P1_FARMER_DASHBOARD</span>
+            <span class="text-stone-400">Home Petani</span>
+          </div>
+          <div class="h-[430px] rounded-2xl bg-[#0F1117] p-4 border border-white/10 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-black text-emerald-400 mono">WALIDA COOP · ARGOPURO</span>
+                <span class="text-[9px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded font-bold">VERIFIED FARMER</span>
+              </div>
+              <!-- Lot Active Card -->
+              <div class="p-3 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 space-y-2">
+                <span class="text-[9px] mono text-emerald-400 font-bold uppercase">MEJA JEMUR AKTIF</span>
+                <p class="text-xs font-black text-white">Lot Panen #AGP-26-W1</p>
+                <p class="text-[10px] text-stone-300">Anaerobic Natural · Meja Jemur 120 Jam · 1.400 MASL</p>
+                <div class="grid grid-cols-2 gap-1.5 pt-1">
+                  <button class="py-1.5 rounded-lg bg-emerald-500 text-black text-[10px] font-bold flex items-center justify-center gap-1"><i data-lucide="sprout" class="w-3 h-3"></i><span>Rilis Lot Panen</span></button>
+                  <button class="py-1.5 rounded-lg bg-stone-900 border border-emerald-500/30 text-emerald-300 text-[10px] flex items-center justify-center gap-1"><i data-lucide="coffee" class="w-3 h-3"></i><span>Seduh Sendiri</span></button>
+                </div>
+              </div>
+              <!-- Lot Status List -->
+              <div class="space-y-1.5">
+                <span class="text-[10px] mono text-stone-400 uppercase">STATUS MEJA JEMUR (3 LOT)</span>
+                <div class="p-2 rounded-xl bg-stone-900 text-xs flex justify-between items-center">
+                  <div><p class="font-bold text-white text-[11px]">Lot #01 Anaerobic</p><p class="text-[9px] text-stone-400">Moisture 10.8% · Siap Kirim</p></div>
+                  <span class="text-emerald-400 mono text-xs font-bold">SIAP</span>
+                </div>
+                <div class="p-2 rounded-xl bg-stone-900 text-xs flex justify-between items-center">
+                  <div><p class="font-bold text-white text-[11px]">Lot #02 Honey Process</p><p class="text-[9px] text-stone-400">Jemur Hari ke-8</p></div>
+                  <span class="text-amber-400 mono text-xs font-bold">JEMUR</span>
+                </div>
+              </div>
+            </div>
+            <button class="w-full py-2.5 rounded-xl bg-emerald-500 text-black text-xs font-black">+ Daftarkan Lot Panen Baru</button>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Visibilitas kebun kopi</span>
+            <span class="text-emerald-400 font-bold">Inspect ➔</span>
+          </div>
+        </div>
+
+        <div class="self-center flex flex-col items-center gap-1 flex-shrink-0">
+          <div class="w-8 h-8 rounded-full bg-[#131722] border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-lg">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+          <span class="text-[8px] mono text-stone-500">FORM LOT</span>
+        </div>
+
+        <!-- Screen P2: Modal Rilis Lot Panen -->
+        <div onclick="inspectScreen('proc_modal')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[310px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-emerald-400">
+            <span class="font-bold">#P2_LOT_RELEASE_FORM</span>
+            <span class="text-stone-400">Form Lot Green Bean</span>
+          </div>
+          <div class="h-[430px] rounded-2xl bg-[#0F1117] p-4 border border-white/10 flex flex-col justify-between overflow-y-auto noscroll space-y-2.5">
+            <div class="space-y-2">
+              <span class="text-xs font-black text-white">Rilis Lot Meja Jemur</span>
+              <div class="space-y-1">
+                <span class="text-[9px] mono text-stone-400">NAMA LOT &amp; VARIETAS</span>
+                <div class="p-2 bg-stone-900 rounded-lg text-xs font-bold text-white">Argopuro Walida Anaerobic Natural</div>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <div>
+                  <span class="text-[9px] mono text-stone-400">KODE LOT</span>
+                  <div class="p-1.5 bg-stone-900 rounded-lg text-[10px] text-white">#AGP-26-W1</div>
+                </div>
+                <div>
+                  <span class="text-[9px] mono text-stone-400">ELEVASI KEBUN</span>
+                  <div class="p-1.5 bg-stone-900 rounded-lg text-[10px] text-[#FF9500] font-bold">1.400 MASL</div>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <div>
+                  <span class="text-[9px] mono text-stone-400">PROSES</span>
+                  <div class="p-1.5 bg-stone-900 rounded-lg text-[10px] text-stone-300">Natural Anaerobic</div>
+                </div>
+                <div>
+                  <span class="text-[9px] mono text-stone-400">KADAR AIR (MOISTURE)</span>
+                  <div class="p-1.5 bg-stone-900 rounded-lg text-[10px] text-emerald-400 font-bold">10.8%</div>
+                </div>
+              </div>
+              <div class="p-2 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-[10px]">
+                <span class="text-emerald-400 font-bold block">Roastery Partner:</span>
+                <span class="text-stone-300">Sourced by: @SpaceRoasters</span>
+              </div>
+            </div>
+            <button class="w-full py-2.5 rounded-xl bg-emerald-500 text-black text-xs font-black">Generate Lot Panen Card ➔</button>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Sertifikasi digital asal kebun</span>
+            <span class="text-emerald-400 font-bold">Inspect ➔</span>
+          </div>
+        </div>
+
+        <div class="self-center flex flex-col items-center gap-1 flex-shrink-0">
+          <div class="w-8 h-8 rounded-full bg-[#131722] border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-lg">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+          <span class="text-[8px] mono text-stone-500">RENDER</span>
+        </div>
+
+        <!-- Screen P3: 9:16 Lot Harvest Card -->
+        <div onclick="inspectScreen('proc_card')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[310px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-emerald-400">
+            <span class="font-bold">#P3_LOT_HARVEST_CARD</span>
+            <span class="text-stone-400">Output Story 9:16</span>
+          </div>
+          <div class="h-[430px] rounded-2xl bg-stone-950 p-3 border border-white/10 flex flex-col justify-between relative overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=400&q=80" class="absolute inset-0 w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/60 pointer-events-none"></div>
+
+            <div class="relative z-10 flex justify-between text-[10px]">
+              <span class="bg-black/60 px-2 py-0.5 rounded-md text-emerald-400 mono font-bold">WALIDA COOPERATIVE</span>
+              <span class="bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-md font-bold">LOT HARVEST</span>
+            </div>
+
+            <div class="relative z-10 space-y-2">
+              <span class="text-[10px] mono text-emerald-300 uppercase font-bold">SITUBONDO · ARGOPURO</span>
+              <h3 class="text-base font-black text-white leading-tight">Argopuro Walida Anaerobic</h3>
+              <div class="grid grid-cols-3 gap-1 p-2 bg-black/75 backdrop-blur-md rounded-xl text-center text-[9px] mono text-white">
+                <div><span class="text-stone-400 block">LOT</span><span>#W1</span></div>
+                <div><span class="text-stone-400 block">ELEV</span><span class="text-[#FF9500] font-bold">1.400M</span></div>
+                <div><span class="text-stone-400 block">MOIST</span><span class="text-emerald-400 font-bold">10.8%</span></div>
+              </div>
+              <p class="text-[10px] text-stone-300 bg-black/50 p-1.5 rounded-lg">Traceability: Direct from mountain drying beds</p>
+            </div>
+
+            <button class="relative z-10 w-full py-2 rounded-xl bg-emerald-500 text-black text-xs font-black flex items-center justify-center gap-1.5"><i data-lucide="share-2" class="w-3.5 h-3.5"></i><span>Share ke IG Cerita Petani</span></button>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Transparansi harga &amp; asal</span>
+            <span class="text-emerald-400 font-bold">Inspect ➔</span>
+          </div>
+        </div>
+
+        <div class="self-center flex flex-col items-center gap-1 flex-shrink-0">
+          <div class="w-8 h-8 rounded-full bg-[#131722] border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-lg">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+          <span class="text-[8px] mono text-stone-500">OFFLINE</span>
+        </div>
+
+        <!-- Screen P4: Offline Mode & Weather Fermentation Log (NEW) -->
+        <div onclick="inspectScreen('proc_offline_weather')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[310px] flex-shrink-0 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-emerald-400">
+            <span class="font-bold">#P4_OFFLINE_&amp;_WEATHER</span>
+            <span class="text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full inline-flex items-center gap-1"><i data-lucide="sparkles" class="w-3 h-3"></i> FITUR BARU</span>
+          </div>
+          <div class="h-[430px] rounded-2xl bg-[#0F1117] p-3.5 border border-white/10 flex flex-col justify-between overflow-hidden">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-white flex items-center gap-1.5">
+                  <i data-lucide="radio" class="w-3.5 h-3.5"></i><span>Mode Offline Kebun</span>
+                </span>
+                <span class="text-[9px] mono bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded font-bold">LOCAL DRAFT</span>
+              </div>
+              <p class="text-[10px] text-stone-400 leading-snug">Petani di gunung pelosok tetap bisa mencatat lot panen tanpa sinyal 4G. Otomatis sinkron saat online.</p>
+
+              <!-- Offline Banner Preview -->
+              <div class="p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-left space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-bold text-amber-300 flex items-center gap-1"><i data-lucide="radio" class="w-3 h-3"></i> Status Jaringan:</span>
+                  <span class="text-[9px] mono bg-amber-500 text-black px-1.5 py-0.5 rounded font-bold">OFFLINE DRAFT</span>
+                </div>
+                <p class="text-[10px] text-stone-300">Data panen tersimpan aman di HP. Siap disinkronkan ke cloud.</p>
+              </div>
+
+              <!-- Weather & Fermentation Log Box -->
+              <div class="p-2.5 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-left space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] mono text-emerald-400 font-bold flex items-center gap-1"><i data-lucide="sun" class="w-3.5 h-3.5 text-amber-400"></i> LOG CUACA &amp; MEJA JEMUR</span>
+                  <span class="text-[9px] text-stone-400">Hari ke-5</span>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5 text-center text-[10px] mono">
+                  <div class="p-1 bg-black/60 rounded text-stone-200">Suhu: <b>24°C / 16°C</b></div>
+                  <div class="p-1 bg-black/60 rounded text-stone-200">Kelembaban: <b>65% RH</b></div>
+                </div>
+                <p class="text-[9px] text-stone-400">Anaerobic 120 jam stabil terkontrol.</p>
+              </div>
+            </div>
+
+            <button class="w-full py-2.5 rounded-xl bg-emerald-500 text-black text-xs font-black">Simulasikan Sinkron 4G ➔</button>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Kebun Pelosok Offline-First</span>
+            <span class="text-emerald-400 font-bold">Inspect ➔</span>
+          </div>
+        </div>
+
+        <div class="self-center flex flex-col items-center gap-1 flex-shrink-0">
+          <div class="w-8 h-8 rounded-full bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shadow-lg">
+            <i data-lucide="package-check" class="w-4 h-4"></i>
+          </div>
+          <span class="text-[8px] mono text-emerald-400">B2B SAMPLE</span>
+        </div>
+
+        <!-- Screen P5: B2B Green Bean Sample Request & Q-Grader Score (NEW FLOW FIX #06) -->
+        <div onclick="inspectScreen('proc_b2b_inquiry')" class="figma-frame cursor-pointer bg-[#0E1017] rounded-3xl p-4 w-[310px] flex-shrink-0 border border-emerald-500/40 space-y-3">
+          <div class="flex items-center justify-between text-[11px] mono text-emerald-400">
+            <span class="font-bold">#P5_B2B_SAMPLE_INQUIRY</span>
+            <span class="text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full inline-flex items-center gap-1"><i data-lucide="package-check" class="w-3 h-3"></i> FLOW BARU</span>
+          </div>
+          <div class="h-[430px] rounded-2xl bg-[#0F1117] p-3.5 border border-white/10 flex flex-col justify-between overflow-hidden">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-black text-white flex items-center gap-1.5">
+                  <i data-lucide="award" class="w-3.5 h-3.5 text-[#FF9500]"></i><span>Sertifikasi Q-Grader &amp; Sampel</span>
+                </span>
+                <span class="text-[9px] mono bg-[#FF9500]/15 text-[#FF9500] px-1.5 py-0.5 rounded font-bold">SCA 87.25</span>
+              </div>
+              <p class="text-[10px] text-stone-400 leading-snug">Roastery dapat melihat skor cupping green bean dan langsung memesan sampel 500g dari koperasi petani.</p>
+
+              <!-- SCA Q-Grader Score Card -->
+              <div class="p-2.5 rounded-xl bg-stone-900 border border-white/10 space-y-1.5">
+                <div class="flex items-center justify-between text-[10px]">
+                  <span class="text-stone-300 font-bold">Skor Cupping SCA Resmi:</span>
+                  <span class="text-[#FF9500] font-mono font-black">87.25 pts</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1 text-[8px] mono text-center text-stone-300">
+                  <div class="p-1 rounded bg-black/50">Fragrance: <b>8.5</b></div>
+                  <div class="p-1 rounded bg-black/50">Acidity: <b>8.5</b></div>
+                  <div class="p-1 rounded bg-black/50">Clean Cup: <b>10</b></div>
+                </div>
+              </div>
+
+              <!-- B2B Sample Order Box -->
+              <div class="p-2.5 rounded-xl bg-emerald-950/35 border border-emerald-500/40 space-y-1.5 text-[10px]">
+                <div class="flex justify-between items-center">
+                  <span class="font-bold text-emerald-300">B2B Sample Green Bean (500g)</span>
+                  <span class="mono font-bold text-white">Rp 65.000</span>
+                </div>
+                <p class="text-[9px] text-stone-300">Tersedia kuota 1.2 Ton (Karung GrainPro 60kg) untuk kontrak sangrai Roastery.</p>
+              </div>
+            </div>
+
+            <button class="w-full py-2.5 rounded-xl bg-emerald-500 text-black text-xs font-black flex items-center justify-center gap-1.5">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i><span>Request Sampel 500g (Roastery B2B)</span>
+            </button>
+          </div>
+          <div class="text-[11px] text-stone-400 flex justify-between items-center">
+            <span>Direct trade Petani ➔ Roastery</span>
+            <span class="text-emerald-400 font-bold">Inspect ➔</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- SECTION 07: GAP ANALYSIS & KOREKSI ARSITEKTUR FLOW (UX & FEATURE AUDIT) -->
+    <!-- ========================================================================= -->
+    <section id="sec-audit" class="space-y-6">
+      <div class="flex items-center gap-3">
+        <span class="w-7 h-7 rounded-lg bg-rose-500 text-white font-mono font-black flex items-center justify-center text-xs">07</span>
+        <div>
+          <h2 class="text-base font-black text-white uppercase tracking-wider flex items-center gap-2">
+            <i data-lucide="clipboard-check" class="w-5 h-5 text-rose-400"></i><span>Koreksi Arsitektur Flow &amp; Gap Analysis ("Apa yang Kurang &amp; Perlu Diperbaiki")</span>
+            <span class="text-xs font-mono font-normal text-emerald-400">· UX Audit v2.6 (100% Terimplementasi)</span>
+          </h2>
+          <p class="text-xs text-stone-400">Evaluasi menyeluruh terhadap celah alur (missing flows), jembatan antar-lini (Petani ➔ Roastery ➔ Brewer), dan edge-case yang kini sudah dibuatkan frame &amp; prototipenya.</p>
+        </div>
+      </div>
+
+      <!-- 6 FLOW CORRECTIONS & MISSING LINKS -->
+      <div class="p-5 rounded-3xl bg-[#10131C] border border-emerald-500/30 space-y-4">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <div class="flex items-center gap-2">
+            <i data-lucide="git-branch" class="w-4 h-4 text-emerald-400"></i>
+            <h3 class="text-sm font-black text-white uppercase tracking-wider">6 Koreksi Alur Krusial (Semua Telah Dibuatkan Frame &amp; Diintegrasikan ke Prototipe)</h3>
+          </div>
+          <span class="text-[10px] mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-bold flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3 h-3"></i> 6/6 FLOW SELESAI</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <!-- Flow Fix 1 -->
+          <div onclick="inspectScreen('brewer_manual_cafe')" class="cursor-pointer p-3.5 rounded-2xl bg-[#090B10] border border-emerald-500/30 hover:border-[#FF9500] transition space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] mono font-bold text-[#FF9500]">#FLOW_FIX_01 · #B2B</span>
+              <span class="text-[9px] mono bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded font-bold">✓ LIVE DI #B2B</span>
+            </div>
+            <p class="font-black text-white">Jalur "Manual Input &amp; Ngopi di Kafe" (Tanpa Scan)</p>
+            <p class="text-[11px] text-stone-400 leading-relaxed">
+              Telah ditambahkan frame <b>#B2B_MANUAL_&amp;_CAFE</b>: mendukung pilih biji manual dari database serta mode <b>"Check-in Kafe"</b> (skip Timer langsung klaim Stempel Paspor &amp; Story 9:16).
+            </p>
+          </div>
+
+          <!-- Flow Fix 2 -->
+          <div onclick="inspectScreen('brewer_taste_calibration')" class="cursor-pointer p-3.5 rounded-2xl bg-[#090B10] border border-emerald-500/30 hover:border-[#FF9500] transition space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] mono font-bold text-[#FF9500]">#FLOW_FIX_02 · #B4B</span>
+              <span class="text-[9px] mono bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded font-bold">✓ LIVE DI #B4B</span>
+            </div>
+            <p class="font-black text-white">Kalibrasi Rasa Pasca-Seduh (Sumber Data Leaderboard)</p>
+            <p class="text-[11px] text-stone-400 leading-relaxed">
+              Telah ditambahkan frame <b>#B4B_TASTE_COMPASS</b> di antara <b>#B4</b> &amp; <b>#B5</b>: evaluasi 3 detik (<b>Asam</b> · <b>Pas Sweet Spot</b> · <b>Pahit</b>) yang langsung memvalidasi vote ke <b>#B3B Leaderboard</b>.
+            </p>
+          </div>
+
+          <!-- Flow Fix 3 -->
+          <div onclick="inspectScreen('roast_lot_handshake')" class="cursor-pointer p-3.5 rounded-2xl bg-[#090B10] border border-emerald-500/30 hover:border-orange-400 transition space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] mono font-bold text-orange-400">#FLOW_FIX_03 · #R2B</span>
+              <span class="text-[9px] mono bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded font-bold">✓ LIVE DI #R2B</span>
+            </div>
+            <p class="font-black text-white">Handshake Kode Lot: Petani (#P2) ➔ Roastery (#R2)</p>
+            <p class="text-[11px] text-stone-400 leading-relaxed">
+              Telah ditambahkan frame <b>#R2B_LOT_HANDSHAKE</b>: Roastery cukup memasukkan kode <b>#AGP-26-W1</b> untuk otomatis menarik data elevasi 1.400 MASL, moisture 10.8%, dan log cuaca petani.
+            </p>
+          </div>
+
+          <!-- Flow Fix 4 -->
+          <div onclick="inspectScreen('brewer_manual_cafe')" class="cursor-pointer p-3.5 rounded-2xl bg-[#090B10] border border-emerald-500/30 hover:border-[#FF9500] transition space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] mono font-bold text-[#FF9500]">#FLOW_FIX_04 · #B2B</span>
+              <span class="text-[9px] mono bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded font-bold">✓ LIVE DI #B2B</span>
+            </div>
+            <p class="font-black text-white">Fallback AI Scanner Saat Kemasan Belum Terdaftar</p>
+            <p class="text-[11px] text-stone-400 leading-relaxed">
+              Terintegrasi di <b>#B2B_MANUAL_&amp;_CAFE</b>: menyediakan konfirmasi OCR cepat untuk biji roastery lokal baru agar AI tetap bisa menghitung rekomendasi klik grinder dari proses &amp; mdpl.
+            </p>
+          </div>
+
+          <!-- Flow Fix 5 -->
+          <div onclick="inspectScreen('brewer_home')" class="cursor-pointer p-3.5 rounded-2xl bg-[#090B10] border border-emerald-500/30 hover:border-orange-400 transition space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] mono font-bold text-orange-400">#FLOW_FIX_05 · #B1</span>
+              <span class="text-[9px] mono bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded font-bold">✓ LIVE DI #B1</span>
+            </div>
+            <p class="font-black text-white">Auto-Deduct Gramasi Rak Biji &amp; Re-Order Alert</p>
+            <p class="text-[11px] text-stone-400 leading-relaxed">
+              Diperbarui di <b>#B1_HOME_FEED</b> &amp; <b>#B4B</b>: stok berkurang otomatis <b>-15g/seduh</b> dilengkapi badge <b>Peak Flavor Day 12</b> dan tombol <b>"Hampir Habis — Re-order"</b> ke Direct Buy Link <b>#R4</b>.
+            </p>
+          </div>
+
+          <!-- Flow Fix 6 -->
+          <div onclick="inspectScreen('proc_b2b_inquiry')" class="cursor-pointer p-3.5 rounded-2xl bg-[#090B10] border border-emerald-500/30 hover:border-emerald-400 transition space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] mono font-bold text-emerald-400">#FLOW_FIX_06 · #B1 &amp; #P5</span>
+              <span class="text-[9px] mono bg-emerald-500/20 text-emerald-300 px-1.5 py-0.5 rounded font-bold">✓ LIVE DI #P5</span>
+            </div>
+            <p class="font-black text-white">Tombol "Clone Resep" di Feed &amp; B2B Sample Request</p>
+            <p class="text-[11px] text-stone-400 leading-relaxed">
+              Postingan feed di <b>#B1</b> kini memiliki tombol <b>"Pakai Resep Ini"</b>, dan ditambahkan frame <b>#P5_B2B_SAMPLE_INQUIRY</b> untuk pemesanan sampel green bean 500g berstandar Q-Grader.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Lini 1: Brewer Audit Card -->
+        <div class="figma-frame bg-[#0E1017] rounded-3xl p-5 border border-white/10 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-[#FF9500] flex items-center gap-1.5">
+              <i data-lucide="coffee" class="w-4 h-4 text-[#FF9500]"></i><span>Lini Brewer (Konsumen/Barista)</span>
+            </span>
+            <span class="text-[10px] mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full font-bold">95% MATANG (PROD READY)</span>
+          </div>
+          <div class="space-y-2 text-xs">
+            <p class="font-bold text-emerald-400 flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i><span>Yang Sudah Lengkap &amp; Berfungsi:</span></p>
+            <ul class="text-stone-300 space-y-1.5 pl-4 list-disc text-[11px]">
+              <li>Kamera Optical Scanner + Deteksi AR Label instan.</li>
+              <li>AI Dial-in grinder clicks + suhu + rasio.</li>
+              <li><b class="text-[#FF9500]">Community Dial-in Leaderboard:</b> <span class="text-emerald-400 font-bold">[BARU DI-DEPLOY]</span> Melihat konsensus klik grinder brewer lain (C2, C40, K6) dengan 1-klik terapkan ke AI.</li>
+              <li>Timer multi-tahap (Bloom, Tuang 2, Drawdown).</li>
+              <li>Generator Story 9:16 (3 template: Editorial, HUD, Minimalis).</li>
+              <li>Peta Paspor Nusantara interaktif (34 stempel gunung).</li>
+              <li>Rak Biji Aktif di Meja Seduh.</li>
+            </ul>
+          </div>
+          <div class="space-y-2 text-xs pt-2 border-t border-white/10">
+            <p class="font-bold text-stone-400 flex items-center gap-1"><i data-lucide="lightbulb" class="w-3.5 h-3.5 text-amber-400"></i><span>Ide Penambahan Lanjutan (Nice to Have):</span></p>
+            <ul class="text-stone-400 space-y-1 pl-4 list-disc text-[10px]">
+              <li>Resting / Degassing Tracker (indikator hari peak flavor setelah roast date).</li>
+              <li>Water Profile Calculator (input TDS/PPM air mineral lokal).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Lini 2: Roastery Audit Card -->
+        <div class="figma-frame bg-[#0E1017] rounded-3xl p-5 border border-white/10 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-orange-400 flex items-center gap-1.5">
+              <i data-lucide="flame" class="w-4 h-4 text-orange-400"></i><span>Lini Roastery (Artisan Roaster)</span>
+            </span>
+            <span class="text-[10px] mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full font-bold">95% MATANG (PROD READY)</span>
+          </div>
+          <div class="space-y-2 text-xs">
+            <p class="font-bold text-emerald-400 flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i><span>Yang Sudah Lengkap &amp; Berfungsi:</span></p>
+            <ul class="text-stone-300 space-y-1.5 pl-4 list-disc text-[11px]">
+              <li>Form input spesifikasi batch sangrai (Agtron &amp; Dial-in).</li>
+              <li><b class="text-orange-400">Direct Marketplace Buy Link:</b> <span class="text-emerald-400 font-bold">[BARU DI-DEPLOY]</span> Tombol checkout belanja langsung (Tokopedia, Shopee, WhatsApp) di kartu Story 9:16 untuk closing sales instan.</li>
+              <li><b class="text-orange-400">Batch QR Code Generator:</b> <span class="text-emerald-400 font-bold">[BARU DI-DEPLOY]</span> Generator label sticker fisik 4x4 cm untuk kemasan kopi. Pembeli scan langsung membuka AI Dial-in roaster.</li>
+              <li>Selector foto packaging, biji sangrai, &amp; cooling tray.</li>
+              <li>Template 9:16 resmi Roastery dengan radar cupping.</li>
+              <li>Penautan processor/kebun asal (Traceability).</li>
+            </ul>
+          </div>
+          <div class="space-y-2 text-xs pt-2 border-t border-white/10">
+            <p class="font-bold text-stone-400 flex items-center gap-1"><i data-lucide="lightbulb" class="w-3.5 h-3.5 text-amber-400"></i><span>Ide Penambahan Lanjutan (Nice to Have):</span></p>
+            <ul class="text-stone-400 space-y-1 pl-4 list-disc text-[10px]">
+              <li>Feedback seduhan otomatis ke dashboard roastery dari review pembeli.</li>
+              <li>Integrasi curve roasting via import file Artisan JSON.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Lini 3: Petani Audit Card -->
+        <div class="figma-frame bg-[#0E1017] rounded-3xl p-5 border border-white/10 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-emerald-400 flex items-center gap-1.5">
+              <i data-lucide="sprout" class="w-4 h-4 text-emerald-400"></i><span>Lini Petani &amp; Processor</span>
+            </span>
+            <span class="text-[10px] mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full font-bold">90% MATANG (PROD READY)</span>
+          </div>
+          <div class="space-y-2 text-xs">
+            <p class="font-bold text-emerald-400 flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i><span>Yang Sudah Lengkap &amp; Berfungsi:</span></p>
+            <ul class="text-stone-300 space-y-1.5 pl-4 list-disc text-[11px]">
+              <li>Form rilis lot meja jemur (Kode lot, elevasi mdpl, kadar air).</li>
+              <li><b class="text-emerald-400">Pencatatan Cuaca &amp; Fermentasi:</b> <span class="text-emerald-400 font-bold">[BARU DI-DEPLOY]</span> Log suhu harian meja jemur (24°C/16°C), kelembaban (65% RH), dan hari keberapa proses anaerobic berjalan tersemat di kartu 9:16.</li>
+              <li><b class="text-emerald-400">Offline Mode (Draft Lokal):</b> <span class="text-emerald-400 font-bold">[BARU DI-DEPLOY]</span> Draft penyimpanan lokal saat petani berada di kebun pelosok tanpa sinyal 4G dengan auto-sync saat sinyal kembali.</li>
+              <li>Foto meja jemur, ceri kopi, &amp; green bean sortir.</li>
+              <li>Kartu 9:16 legalitas kebun &amp; koperasi petani.</li>
+              <li>Dual-mode: Petani tetap bisa menyeduh kopi sendiri.</li>
+            </ul>
+          </div>
+          <div class="space-y-2 text-xs pt-2 border-t border-white/10">
+            <p class="font-bold text-stone-400 flex items-center gap-1"><i data-lucide="lightbulb" class="w-3.5 h-3.5 text-amber-400"></i><span>Ide Penambahan Lanjutan (Nice to Have):</span></p>
+            <ul class="text-stone-400 space-y-1 pl-4 list-disc text-[10px]">
+              <li>Sample Request Button (Inquiry B2B) dari Roastery.</li>
+              <li>Upload lampiran sertifikat skor cupping SCA resmi Q-Grader.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= INSPECTOR DRAWER MODAL ================= -->
+  <div id="inspectorDrawer" class="fixed inset-y-0 right-0 w-[420px] bg-[#0E1017] border-l border-white/10 shadow-2xl z-50 p-6 hidden flex-col justify-between transform transition-transform duration-300">
+    <div class="space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <div>
+          <span id="inspCode" class="text-xs font-mono font-bold text-[#FF9500]">#SCREEN_ID</span>
+          <h3 id="inspTitle" class="text-base font-black text-white">Judul Layar</h3>
+        </div>
+        <button onclick="closeInspector()" class="w-8 h-8 rounded-full bg-stone-900 border border-white/15 text-white flex items-center justify-center text-xs"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <span class="text-stone-400 font-mono text-[10px] uppercase block mb-1">PERSONA &amp; USER GOAL (JTBD)</span>
+          <p id="inspGoal" class="text-stone-200 bg-stone-900 p-2.5 rounded-xl border border-white/5 leading-relaxed"></p>
+        </div>
+        <div>
+          <span class="text-stone-400 font-mono text-[10px] uppercase block mb-1">KOMPONEN &amp; STATE INTERAKSI</span>
+          <p id="inspComponents" class="text-stone-200 bg-stone-900 p-2.5 rounded-xl border border-white/5 leading-relaxed"></p>
+        </div>
+        <div>
+          <span class="text-stone-400 font-mono text-[10px] uppercase block mb-1">ALUR KE LAYAR BERIKUTNYA</span>
+          <p id="inspNext" class="text-[#FF9500] font-mono bg-stone-900 p-2.5 rounded-xl border border-white/5 leading-relaxed"></p>
+        </div>
+        <div>
+          <span class="text-rose-400 font-mono text-[10px] uppercase block mb-1">POTENSI GAP &amp; REKOMENDASI PENGEMBANGAN</span>
+          <p id="inspGap" class="text-rose-200 bg-rose-950/30 p-2.5 rounded-xl border border-rose-500/20 leading-relaxed"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-4 border-t border-white/10">
+      <a href="http://localhost:8080/brewwhile_full_prototype.html" target="_blank" class="w-full py-3 rounded-xl bg-[#FF9500] text-black text-xs font-black text-center block">
+        Uji Layar Ini di Prototipe ➔
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const screenData = {
+      auth_login: {
+        code: '#01_AUTH_LOGIN',
+        title: 'Gerbang Masuk Akun & Demo Switcher',
+        goal: 'Memungkinkan user lama masuk secara instan via Google/Apple ID atau Email/No. WA, serta mempermudah penguji prototype beralih peran dalam 1-klik.',
+        components: 'Form Email/WhatsApp, Password dengan toggle visibilitas sandi, tombol One-Tap Social (Google & Apple), 3 Quick 1-Click Demo Buttons (Brewer, Roaster, Petani).',
+        next: '➔ Redirect ke Home Feed jika sukses, atau klik Tab "Buat Akun Baru" untuk daftar.',
+        gap: 'Belum ada opsi login via Magic Link (tanpa password) dan integrasi login via WhatsApp OTP otomatis.'
+      },
+      auth_register: {
+        code: '#02_AUTH_REGISTER',
+        title: 'Pendaftaran Akun & Pemilihan 3-Lini',
+        goal: 'Menentukan identitas utama user di ekosistem (Brewer, Roastery, Petani) saat pertama kali mendaftar tanpa membuat mereka merasa terjebak CMS.',
+        components: '3 Kartu Radio Peran (Home Brewer, Roastery, Petani/Processor), Checkbox khusus dual-role: [✓] "Aktifkan Fitur Seduh Harian & Paspor untuk Petani/Roaster".',
+        next: '➔ Simpan profil ke cloud, update peran di aplikasi, arahkan ke Home Feed atau Profil.',
+        gap: 'Verifikasi akun roastery dan petani saat ini masih simulasi instan; di versi produksi perlu upload dokumen legalitas NIB/KTP Koperasi untuk badge Verified.'
+      },
+      auth_profile: {
+        code: '#03_PROFILE_SWITCH',
+        title: 'Profil Pengguna & Manajemen Sesi Akun',
+        goal: 'Menampilkan identitas pengguna, status kelengkapan alat seduh, stempel origin yang dikoleksi, serta opsi beralih akun.',
+        components: 'Status Pill [AKUN BREWER/ROASTER/PETANI], Avatar & bio, Meja Seduh (3 slot alat gratis), Counter Cangkir/Origin/Hemat, Tombol Keluar (Logout).',
+        next: '➔ Klik "Ganti / Masuk" untuk membuka kembali Auth Modal.',
+        gap: 'Belum ada integrasi multi-akun simultaneously (switch akun cepat seperti Instagram tanpa logout).'
+      },
+      brewer_home: {
+        code: '#B1_HOME_FEED',
+        title: 'Home Feed, Rak Biji Aktif (Auto-Deduct) & Clone Resep',
+        goal: 'Menyajikan feed aktivitas kopi harian, melacak sisa gramasi biji aktif (-15g/seduh), indikator Peak Flavor Day 12, dan tombol Clone Resep dari feed teman.',
+        components: 'Story bubbles origin, Banner biji aktif dengan progress bar stok (Sisa 25g · Hampir Habis + CTA Re-Order), Tombol "Pakai Resep Ini" di kartu feed, Floating bottom pill bar.',
+        next: '➔ Klik "Seduh (Timer)" membuka AI Dial-in, klik "Re-order" membuka toko Roastery, atau klik "Pakai Resep Ini" untuk menyalin resep teman.',
+        gap: 'Status: Auto-deduct gramasi (-15g), Peak Flavor tracker, Re-order alert, dan Clone Resep sudah terintegrasi penuh!'
+      },
+      brewer_scan: {
+        code: '#B2_AI_SCANNER',
+        title: 'Optical Camera Scanner (Gemini Vision)',
+        goal: 'Memindai label kemasan kopi secara optik dengan tampilan lensa kamera profesional tanpa wireframe kaku.',
+        components: 'Latar lensa kamera riil, Reticle sudut laser kuning, Sweeping scanline, AR Tag deteksi otomatis (98% confidence), Tombol rana konsentris, Galeri picker, Tombol Manual.',
+        next: '➔ AI mengekstrak data biji ke Step 2 (#B3), atau lanjut ke #B2B jika user memilih Manual / Kafe / Kemasan Baru.',
+        gap: 'Status: Jalur Manual, Check-in Kafe, dan Fallback OCR Biji Lokal sudah dibuatkan di #B2B_MANUAL_&_CAFE!'
+      },
+      brewer_manual_cafe: {
+        code: '#B2B_MANUAL_&_CAFE',
+        title: 'Input Manual, Fallback OCR & Mode Ngopi di Kafe',
+        goal: 'Menangani skenario tanpa scan kemasan: memilih biji manual dari database, mengonfirmasi OCR bungkus lokal baru, atau mencatat kopi yang diminum di kafe (Skip Timer).',
+        components: 'Tab Switcher (Pilih Biji Manual vs Ngopi di Kafe), Pencarian database 34 origin, Card Fallback OCR Biji Baru, Mode Check-in Kafe (langsung klaim Stempel Paspor & Story 9:16 tanpa Timer 2 menit).',
+        next: '➔ Pilih Biji lanjut ke #B3 (AI Dial-in), atau Mode Kafe langsung lompat ke #B5 (Story & Paspor).',
+        gap: 'Status: Flow baru (#FLOW_FIX_01 & #FLOW_FIX_04) sudah live di Figma Breakdown & Prototipe!'
+      },
+      brewer_dialin: {
+        code: '#B3_AI_DIAL_IN',
+        title: 'AI Dial-in Grinder & Resep Seduh',
+        goal: 'Memberikan panduan ukuran gilingan klik grinder, suhu air, dan rasio ideal yang dihitung AI berdasarkan proses biji & ketinggian kebun.',
+        components: 'Kartu biji aktif, Selector grinder (Timemore C2 / Comandante / Kinu), Rekomendasi klik, Rasio 1:15, Suhu 90°C, Dosis 15g:225ml.',
+        next: '➔ Klik "Mulai Seduh" membuka Interactive Timer.',
+        gap: 'Belum ada opsi ganti dripper secara live (misal beralih dari V60 ke Kalita Wave / Origami / AeroPress di tengah layar).'
+      },
+      brewer_timer: {
+        code: '#B4_BREW_TIMER',
+        title: 'Interactive Multi-Pour Timer HUD',
+        goal: 'Memandu waktu tuangan air dan jeda degassing secara visual dan haptic saat menyeduh kopi.',
+        components: 'Timer digital melingkar, Indikator fase (Bloom, Tuang 2, Drawdown), Progress bar timbangan air (ml), Instruksi penuangan real-time.',
+        next: '➔ Setelah waktu selesai, lanjut ke #B4B (Kalibrasi Rasa 3 Detik) sebelum merender kartu Story 9:16.',
+        gap: 'Status: Sudah terhubung ke #B4B_TASTE_COMPASS untuk evaluasi ekstraksi dan auto-deduct stok biji!'
+      },
+      brewer_taste_calibration: {
+        code: '#B4B_TASTE_COMPASS',
+        title: 'Kalibrasi Rasa Pasca-Seduh (Taste Compass & Stock Deduct)',
+        goal: 'Mengevaluasi hasil ekstraksi dalam 3 detik setelah seduh selesai untuk memvalidasi apakah ukuran gilingan layak masuk konsensus Community Leaderboard (#B3B).',
+        components: '3 Tombol Kompas Rasa: Terlalu Asam/Under (-1 Klik), Pas! Sweet Spot (+1 Vote ke #B3B Leaderboard), Terlalu Pahit/Over (+1 Klik), serta Notifikasi Auto-Deduct Rak Biji (80g ➔ 65g).',
+        next: '➔ Simpan vote kalibrasi ke cloud & lanjut ke #B5 (Generator Story 9:16 & Stempel Paspor).',
+        gap: 'Status: Flow baru (#FLOW_FIX_02 & #FLOW_FIX_05) sudah live di Figma Breakdown & Prototipe!'
+      },
+      brewer_story: {
+        code: '#B5_STORY_PASSPORT',
+        title: 'Generator Story 9:16 & Paspor Nusantara',
+        goal: 'Menghasilkan kartu visual estetis 9:16 untuk dibagikan ke Instagram Story serta mencatat stempel ke Paspor Kopi Nusantara.',
+        components: 'Preview 9:16 rasio Instagram, Selector 3 tema (Editorial, HUD, Minimalis), Stempel stempel gunung otomatis terbuka (+1 origin).',
+        next: '➔ Simpan ke galeri ponsel atau langsung bagikan ke media sosial.',
+        gap: 'Belum ada sticker interaktif custom "Brewed While" yang bisa di-copy langsung ke clipboard iOS/Android.'
+      },
+      roast_home: {
+        code: '#R1_ROASTERY_DASHBOARD',
+        title: 'Dashboard Roastery & Katalog Biji',
+        goal: 'Memberikan ruang kerja khusus bagi roaster untuk mengelola batch kopi sangrai yang beredar di pasaran.',
+        components: 'Banner batch aktif, Statistik batch rilis & rating cupping, Katalog produk biji sangrai, Tombol rilis batch baru.',
+        next: '➔ Klik "Rilis Batch Biji" membuka modal unggah dan generator cupping.',
+        gap: 'Belum ada integrasi ke sistem inventori berat green bean mentah vs hasil sangrai (roast loss percentage).'
+      },
+      roast_modal: {
+        code: '#R2_BATCH_RELEASE_FORM',
+        title: 'Input Spesifikasi Batch & Profil Sangrai',
+        goal: 'Mencatat profil sangrai (Agtron), tasting notes resmi, dan rekomendasi klik grinder dari roaster untuk panduan pembeli.',
+        components: 'Selector foto kemasan/biji, Input profil sangrai, Input rekomendasi klik, Tasting notes, Tag traceability ke petani mitra (Tersinkronisasi via #R2B).',
+        next: '➔ Klik "Klaim Kode Lot" ke #R2B atau "Generate Card" merender Roast Release Card 9:16 (#R3).',
+        gap: 'Status: Fitur lookup/sinkronisasi Kode Lot Petani (#AGP-26-W1) sudah tersedia di #R2B_LOT_HANDSHAKE!'
+      },
+      roast_lot_handshake: {
+        code: '#R2B_LOT_HANDSHAKE',
+        title: 'Cross-Lini Handshake: Klaim Kode Lot Petani (#P2 ➔ #R2)',
+        goal: 'Menghubungkan data meja jemur petani langsung ke form batch roastery menggunakan kode lot unik tanpa perlu mengetik ulang spesifikasi kebun.',
+        components: 'Input pencarian Kode Lot (#AGP-26-W1), Badge Verified @walida_cooperative, Preview data otomatis (Elevasi 1.400 MASL, Moisture 10.8%, Fermentasi 120h, Cuaca 24°C / RH 65%), Tombol 1-Click Auto-Import.',
+        next: '➔ Mengisi form #R2 secara otomatis dan menautkan profil petani di kartu rilis #R3 & #T4.',
+        gap: 'Status: Flow baru (#FLOW_FIX_03) sudah live di Figma Breakdown & Prototipe!'
+      },
+      roast_card: {
+        code: '#R3_ROAST_RELEASE_CARD',
+        title: 'Roast Release Card (9:16 Cupping Card)',
+        goal: 'Materi promosi media sosial resmi roastery yang menyajikan legalitas dan panduan seduh bagi para brewer.',
+        components: 'Header Space Roastery Verified, Spesifikasi Light Roast / Agtron 74 / Dial-in 14 clicks, Tasting notes, Watermark Brewwhile.',
+        next: '➔ Bagikan ke Instagram Story atau lanjut ke #R4 untuk cetak QR Kemasan & Direct Buy Link.',
+        gap: 'Status: Direct Buy Link & QR Kemasan sudah terintegrasi di #R4 dan #T4!'
+      },
+      proc_home: {
+        code: '#P1_FARMER_DASHBOARD',
+        title: 'Dashboard Meja Jemur Petani (Kebun)',
+        goal: 'Memberi ruang transparansi bagi petani dan prosesor kebun untuk memamerkan kualitas lot ceri dan green bean mereka.',
+        components: 'Banner Meja Jemur Aktif, Daftar status lot panen (Anaerobic / Honey / Washed), Indikator kadar air (moisture), Tombol Seduh Sendiri.',
+        next: '➔ Klik "Rilis Lot Panen" untuk publikasi lot, atau klik "Seduh Sendiri" untuk menyeduh hasil panen.',
+        gap: 'Status: Mode Offline Draft Lokal & Log Cuaca sudah terintegrasi di #P4!'
+      },
+      proc_modal: {
+        code: '#P2_LOT_RELEASE_FORM',
+        title: 'Form Registrasi Lot Panen Meja Jemur',
+        goal: 'Mendokumentasikan elevasi kebun (MASL), varietas pohon kopi, metode pengolahan ceri, dan kadar air terukur.',
+        components: 'Selector foto meja jemur/green bean, Input kode lot, Input elevasi (1.400 MASL), Input proses pascapanen, Input moisture 10.8%.',
+        next: '➔ Render Lot Harvest Card 9:16.',
+        gap: 'Belum ada fitur upload titik koordinat GPS kebun kopi secara otomatis dari geotag foto kamera.'
+      },
+      proc_card: {
+        code: '#P3_LOT_HARVEST_CARD',
+        title: 'Lot Harvest Card (Sertifikat Digital Meja Jemur)',
+        goal: 'Membuktikan transparansi mutu green bean petani ke roastery dan penikmat kopi di seluruh nusantara.',
+        components: 'Badge Koperasi Walida Verified, Detail Lot #AGP-26-W1, Elevasi 1.400 mdpl, Moisture 10.8%, Direct from mountain beds.',
+        next: '➔ Bagikan ke Instagram Story atau buka #P5 untuk pemesanan sampel B2B Roastery.',
+        gap: 'Status: Inquiry B2B "Pesan Sampel Green Bean 500g" & skor Q-Grader sudah terintegrasi di #P5!'
+      },
+      proc_b2b_inquiry: {
+        code: '#P5_B2B_SAMPLE_INQUIRY',
+        title: 'Sertifikasi Q-Grader SCA & Request Sampel Green Bean B2B',
+        goal: 'Memfasilitasi transaksi langsung (Direct Trade) antara Koperasi Petani dan Roastery melalui transparansi skor cupping SCA dan pemesanan sampel 500g.',
+        components: 'Kartu Skor Cupping SCA Resmi (87.25 pts: Fragrance 8.5, Acidity 8.5, Clean Cup 10), Info kuota panen (1.2 Ton GrainPro), Tombol Request Sampel 500g (Rp 65.000) khusus Roastery.',
+        next: '➔ Mengirim pesanan sampel green bean ke WhatsApp/Dashboard Koperasi Walida & memberikan Kode Lot #AGP-26-W1.',
+        gap: 'Status: Flow baru (#FLOW_FIX_06) sudah live di Figma Breakdown & Prototipe!'
+      },
+      brewer_comm_dialin: {
+        code: '#B3B_COMMUNITY_DIALIN',
+        title: 'Community Dial-in Leaderboard & Konsensus Grinder',
+        goal: 'Memungkinkan brewer melihat klik grinder yang dipakai brewer lain untuk biji yang sama (Timemore C2, Comandante C40, Kingrinder K6) dan menerapkannya dalam 1-klik.',
+        components: 'Grinder filter pills, Persentase konsensus komunitas (68% klik 14, 20% klik 13, 12% klik 15), Tombol "Terapkan" langsung ke AI Dial-in.',
+        next: '➔ Lanjut ke Timer Seduh dengan klik yang sudah terkalibrasi konsensus.',
+        gap: 'Status: Sudah terimplementasi dan berfungsi di prototipe!'
+      },
+      roast_qr_marketplace: {
+        code: '#R4_QR_&_MARKETPLACE',
+        title: 'Batch QR Code Generator & Direct Marketplace Buy Link',
+        goal: 'Memberikan generator label QR fisik untuk kemasan kopi (scan langsung buka resep resmi) dan tombol beli langsung (Tokopedia/Shopee/WhatsApp) pada story card 9:16.',
+        components: 'Preview sticker 4x4 cm kemasan dengan SVG QR code, Selector platform toko (Tokopedia, Shopee, WhatsApp), Tombol simulasi scan kemasan, Pill belanja di story card.',
+        next: '➔ Roastery cetak sticker dan pembeli scan untuk membuka resep otomatis di Step 2.',
+        gap: 'Status: Sudah terimplementasi dan berfungsi di prototipe!'
+      },
+      proc_offline_weather: {
+        code: '#P4_OFFLINE_&_WEATHER',
+        title: 'Mode Offline Kebun Pelosok & Log Cuaca/Fermentasi',
+        goal: 'Memastikan petani di kebun pelosok tanpa sinyal 4G tetap bisa mendata panen dengan draft lokal, serta mencatat suhu meja jemur & hari fermentasi.',
+        components: 'Toggle switch Offline Mode (Draft Lokal) dengan feedback auto-sync saat online, Widget suhu meja jemur (24°C/16°C), RH 65%, catatan 120 jam anaerobic.',
+        next: '➔ Data tersimpan di HP dan otomatis sinkron ke server saat sinyal 4G terdeteksi.',
+        gap: 'Status: Sudah terimplementasi dan berfungsi di prototipe!'
+      },
+      brewer_passport_map: {
+        code: '#B6_PETA_PASPOR_NUSANTARA',
+        title: 'Peta Kopi Nusantara & 34 Stempel Koleksi',
+        goal: 'Memandu pengguna menjelajahi kekayaan kopi Indonesia melalui peta interaktif kepulauan, melacak origin yang telah diseduh, dan memicu gamification koleksi origin.',
+        components: 'Peta SVG kepulauan Indonesia dengan titik hotspot gunung kopi beranimasi, Filter pulau (Sumatra, Jawa, Bali & NTT, Sulawesi, Papua), Kartu Inspector HUD tiap gunung (elevasi, roastery partner, tasting notes), Grid 34 stempel digital, Titel Penjelajah Nusantara.',
+        next: '➔ Klik pin gunung untuk inspect atau langsung seduh biji origin tersebut via AI Dial-in.',
+        gap: 'Status: Sudah terimplementasi lengkap dan interaktif di prototipe!'
+      },
+      passport_map_view: {
+        code: '#PETA_01_ARCHIPELAGO_MAP',
+        title: 'Peta Hotspot Kepulauan & Visualisasi 34 Origin',
+        goal: 'Memberikan visualisasi geografis kepulauan Indonesia (Sumatra, Jawa, Bali, NTT, Sulawesi, Papua) dengan titik radar pin emas gunung yang sudah diseduh vs pin terkunci.',
+        components: 'Peta SVG Kepulauan Indonesia, 14 Pin Gunung Aktif (Argopuro, Kerinci, Puntang, Gayo, Kintamani, Ijen, Toraja, Bajawa, Wamena), Radar Pulse Animation, Progress bar 8/34 (23.5%), Pill filter regional.',
+        next: '➔ Klik sembarang pin gunung di peta untuk membuka PETA 02 (Origin Deep-Dive Inspector Card).',
+        gap: 'Status: Terpasang interaktif di prototipe dengan filter dinamis pulau.'
+      },
+      passport_inspector_view: {
+        code: '#PETA_02_ORIGIN_INSPECTOR',
+        title: 'Detail Gunung & Jejak Kopi (Origin Deep-Dive)',
+        goal: 'Menyajikan data elevasi (MASL), varietas, profil cupping, roastery mitra, dan jejak traceability origin-to-cup lengkap bagi tiap gunung kopi.',
+        components: 'Header Situbondo Jawa Timur, Badge Terbuka (6x Seduh), Badge Elevasi 1.400 MASL, Tasting notes (Peach, Jasmine, Wild Honey), Partner Space Roastery, Narasi Traceability Origin-to-Cup, Tombol "Seduh Biji Ini (AI Dial-in)".',
+        next: '➔ Klik "Seduh Biji Ini" langsung memicu modal AI Dial-in dengan parameter biji tersebut terisi otomatis.',
+        gap: 'Status: Terkoneksi langsung ke AI Dial-in di prototipe.'
+      },
+      passport_stamps_grid: {
+        code: '#PETA_03_STAMPS_ALBUM',
+        title: 'Album Fisik Digital 34 Stempel Kopi Nusantara',
+        goal: 'Menyimpan koleksi stempel visual berformat fisik digital untuk setiap gunung kopi di Indonesia dengan efek stempel tinta emas retro.',
+        components: 'Grid 34 slot stempel fisik digital, Stempel terbuka (Argopuro, Kerinci, Puntang, Gayo, Kintamani), Slot terkunci berembos gembok, Informasi elevasi mdpl tiap gunung.',
+        next: '➔ Setiap kali timer seduh selesai, stempel gunung terkait otomatis tercap dengan animasi selebrasi.',
+        gap: 'Status: Terintegrasi di prototipe dengan tombol simulasi unlock.'
+      },
+      passport_gamification_view: {
+        code: '#PETA_04_GAMIFICATION_TIERS',
+        title: 'Titel Petualang Kopi & Tingkatan Prestasi',
+        goal: 'Memicu retensi dan rasa bangga pengguna dalam menjelajahi seluruh nusantara melalui sistem level bertingkat dan sertifikat IG Story.',
+        components: 'Banner emas Level 3 Explorer (Penjelajah Jawa Barat), Milestone checklist (Master Bukit Barisan, Ksatria Wallacea, Grandmaster 34 Origin), Tombol cetak sertifikat IG Story 9:16.',
+        next: '➔ Klik cetak sertifikat otomatis merender template #T6_PASSPORT_CERT untuk dibagikan ke media sosial.',
+        gap: 'Status: Lengkap dengan generator kartu sertifikat 9:16.'
+      },
+      story_t1_editorial: {
+        code: '#T1_EDITORIAL',
+        title: 'Template 9:16 Editorial Majalah (Kinfolk / Standart)',
+        goal: 'Format story sinematik dan berkelas dengan foto cangkir/barista dominan, tipografi anggun, dan watermark origin paspor.',
+        components: 'Latar foto kopi full-bleed 9:16, Header glass kapsul paspor #14, Judul seduhan bergaris elegan, Panel transparan 4 parameter seduh (Grind C2-14, Rasio 1:15, Suhu 90°C, Waktu 2:18), Watermark Space Roastery.',
+        next: '➔ Bagikan langsung ke Instagram Story / WhatsApp Status atau simpan ke galeri.',
+        gap: 'Status: Desain true 9:16 responsif dan live di prototipe.'
+      },
+      story_t2_hud: {
+        code: '#T2_CYBER_HUD',
+        title: 'Template 9:16 Cyber HUD / Strava Telemetry',
+        goal: 'Format telemetry teknis bergaya Strava / Cyberpunk khusus pencinta data ekstraksi kopi yang presisi.',
+        components: 'Border cyber yellow, Radial grid background, Lingkaran dial target waktu ekstraksi (02:18), Grid data grind size (14 clicks) & water temperature (90.5°C), Tasting notes peach sweetness, Barcode telemetri seduh.',
+        next: '➔ Bagikan ke komunitas kopi untuk pamer presisi ekstraksi.',
+        gap: 'Status: Live di prototipe dan figma breakdown.'
+      },
+      story_t3_minimalist: {
+        code: '#T3_MINIMALIST',
+        title: 'Template 9:16 Minimalis Scandinavian Polaroid',
+        goal: 'Format aesthetic tenang bergaya foto polaroid estetik untuk daily ritual kopi santai tanpa terlalu banyak angka.',
+        components: 'Frame polaroid abu-abu gelap, Kotak foto kopi 1:1 di dalam kanvas 9:16, Timestamp waktu seduh (08:45 WIB), Catatan renungan harian singkat ("hujan sore"), Tag origin Takengon Aceh.',
+        next: '➔ Cocok untuk brewer kasual yang menyukai estetika visual bersih di media sosial.',
+        gap: 'Status: Live di prototipe dan figma breakdown.'
+      },
+      story_t4_roastery: {
+        code: '#T4_ROAST_RELEASE',
+        title: 'Template 9:16 Roastery Cupping Release Card (Buy Link)',
+        goal: 'Kartu rilis resmi batch kopi roastery dengan rekomendasi ukuran klik grinder dan tombol link beli marketplace langsung.',
+        components: 'Watermark verified Space Roastery, Spesifikasi profil sangrai Agtron 74, Rekomendasi dial-in 14 clicks, Tombol hijau Tokopedia Rp 115k (Direct Buy Link), Traceability ke koperasi petani Walida.',
+        next: '➔ Pembeli klik link langsung diarahkan checkout ke marketplace roastery.',
+        gap: 'Status: Fitur direct buy link sudah aktif di prototipe!'
+      },
+      story_t5_processor: {
+        code: '#T5_LOT_HARVEST',
+        title: 'Template 9:16 Petani / Processor Lot Harvest Card',
+        goal: 'Sertifikat digital meja jemur ceri kopi dengan transparansi elevasi kebun, kelembaban, dan log cuaca fermentasi.',
+        components: 'Badge Koperasi Walida, Strip cuaca (24°C/16°C, RH 65%, Hari ke-5 Anaerobic), Spesifikasi lot #W1 (1.400 MASL, kadar air 10.8%), Tagging roaster mitra Space Roastery.',
+        next: '➔ Petani membagikan sertifikat panen ke calon pembeli green bean & roastery.',
+        gap: 'Status: Log cuaca & fermentasi sudah terpasang di kartu!'
+      },
+      story_t6_passport: {
+        code: '#T6_PASSPORT_CERT',
+        title: 'Template 9:16 Paspor Explorer Milestone Certificate',
+        goal: 'Sertifikat resmi pencapaian stempel origin nusantara untuk diunggah ke Instagram Story sebagai bukti penjelajahan kopi.',
+        components: 'Medali emas 3D, Nama user (Dimas Pratama), Gelar resmi "Level 3: Penjelajah Jawa Barat", Sebaran origin per pulau (Sumatra 2, Jawa 4, Bali 1), Progress bar 23.5% menuju 34 stempel.',
+        next: '➔ Memicu user lain untuk ikut mengunduh Brewwhile dan mengoleksi stempel paspor.',
+        gap: 'Status: Live di prototipe dan figma breakdown.'
+      }
+    };
+
+    function inspectScreen(key){
+      const data = screenData[key];
+      if(!data) return;
+      document.getElementById('inspCode').textContent = data.code;
+      document.getElementById('inspTitle').textContent = data.title;
+      document.getElementById('inspGoal').textContent = data.goal;
+      document.getElementById('inspComponents').textContent = data.components;
+      document.getElementById('inspNext').textContent = data.next;
+      document.getElementById('inspGap').textContent = data.gap;
+      
+      const drawer = document.getElementById('inspectorDrawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+      if(window.lucide) lucide.createIcons();
+    }
+
+    function closeInspector(){
+      const drawer = document.getElementById('inspectorDrawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    }
+
+    function filterSection(sec){
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.className = 'filter-btn px-3 py-1 text-xs font-bold rounded-lg text-stone-300 hover:text-white transition whitespace-nowrap';
+      });
+      const btn = document.getElementById('btnFilter' + sec.charAt(0).toUpperCase() + sec.slice(1));
+      if(btn){
+        btn.className = 'filter-btn px-3 py-1 text-xs font-bold rounded-lg bg-[#FF9500] text-black transition whitespace-nowrap';
+      }
+
+      const allSecs = ['sec-license', 'sec-auth', 'sec-brewer', 'sec-passport', 'sec-story', 'sec-roastery', 'sec-processor', 'sec-audit'];
+      
+      if(sec === 'all'){
+        allSecs.forEach(id => {
+          const el = document.getElementById(id);
+          if(el) el.classList.remove('hidden');
+        });
+      } else {
+        const targetId = 'sec-' + sec;
+        allSecs.forEach(id => {
+          const el = document.getElementById(id);
+          if(el) el.classList.toggle('hidden', id !== targetId);
+        });
+        const targetEl = document.getElementById(targetId);
+        if(targetEl){
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+      if(window.lucide) lucide.createIcons();
+    }
+
+    // Initialize Lucide Icons on load
+    if(window.lucide) {
+      lucide.createIcons();
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      if(window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

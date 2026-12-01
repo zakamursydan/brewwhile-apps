@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" fill="none">
+  <defs>
+    <radialGradient id="storyGlow" cx="50%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#FF9500" stop-opacity="0.30"/>
+      <stop offset="65%" stop-color="#FF9500" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#0B0D13" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1080" height="1920" fill="#0B0D13"/>
+  <rect width="1080" height="1920" fill="url(#storyGlow)"/>
+
+  <!-- Top Brand Pill -->
+  <rect x="330" y="130" width="420" height="80" rx="40" fill="#171A24" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2"/>
+  <rect x="352" y="146" width="48" height="48" rx="12" fill="#FF9500"/>
+  <g transform="translate(358, 152) scale(0.36)">
+    <path fill="#FFFFFF" fill-rule="evenodd" clip-rule="evenodd" d="
+      M 23.5,13 H 51.5 C 68.5,13 79.5,22.5 79.5,35.2 C 79.5,44.2 74.2,51.2 66.2,55.2 C 60.4,58.1 54.4,57.2 49.0,53.4 C 43.2,49.3 37.8,46.0 32.0,47.8 C 28.4,48.9 25.4,51.8 23.6,55.8 C 22.8,57.5 20.5,57.0 20.5,55.1 V 16.0 C 20.5,14.3 21.8,13 23.5,13 Z
+      M 29.2,21.5 V 42.2 C 34.4,40.4 40.6,41.6 47.4,46.4 C 52.8,50.2 57.6,51.3 62.2,49.0 C 67.8,46.2 70.6,41.2 70.6,35.2 C 70.6,26.8 63.2,21.5 51.2,21.5 H 29.2 Z
+    "/>
+    <path fill="#FFFFFF" fill-rule="evenodd" clip-rule="evenodd" d="
+      M 20.5,63.2 C 20.5,58.8 23.4,53.4 28.2,49.8 C 33.8,45.6 41.2,46.4 48.2,51.4 C 53.8,55.4 58.8,56.6 64.2,54.2 C 68.0,52.5 71.2,49.5 73.2,46.2 C 74.2,44.5 76.8,45.2 77.6,47.0 C 79.0,50.2 79.8,53.8 79.8,58.0 C 79.8,74.2 68.6,87.0 51.8,87.0 H 23.5 C 21.8,87.0 20.5,85.7 20.5,84.0 V 63.2 Z
+      M 29.2,63.8 V 78.5 H 51.4 C 63.6,78.5 70.8,70.2 70.8,58.4 C 70.8,57.4 70.7,56.5 70.6,55.6 C 66.2,59.8 60.4,61.6 54.0,59.8 C 49.4,58.5 44.8,55.2 40.4,53.0 C 36.2,50.9 32.8,52.2 30.8,55.2 C 29.6,57.0 29.2,60.2 29.2,63.8 Z
+    "/>
+  </g>
+  <text x="418" y="182" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-size="34" font-weight="800" letter-spacing="-1">brewwhile</text>
+
+  <!-- Center Hero Badge -->
+  <circle cx="540" cy="600" r="240" stroke="#FF9500" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="12 14" fill="none"/>
+  <rect x="400" y="460" width="280" height="280" rx="68" fill="#FF9500"/>
+  <g transform="translate(442, 502) scale(1.96)">
+    <path fill="#F2F2F2" fill-rule="evenodd" clip-rule="evenodd" d="
+      M 23.5,13 H 51.5 C 68.5,13 79.5,22.5 79.5,35.2 C 79.5,44.2 74.2,51.2 66.2,55.2 C 60.4,58.1 54.4,57.2 49.0,53.4 C 43.2,49.3 37.8,46.0 32.0,47.8 C 28.4,48.9 25.4,51.8 23.6,55.8 C 22.8,57.5 20.5,57.0 20.5,55.1 V 16.0 C 20.5,14.3 21.8,13 23.5,13 Z
+      M 29.2,21.5 V 42.2 C 34.4,40.4 40.6,41.6 47.4,46.4 C 52.8,50.2 57.6,51.3 62.2,49.0 C 67.8,46.2 70.6,41.2 70.6,35.2 C 70.6,26.8 63.2,21.5 51.2,21.5 H 29.2 Z
+    "/>
+    <path fill="#F2F2F2" fill-rule="evenodd" clip-rule="evenodd" d="
+      M 20.5,63.2 C 20.5,58.8 23.4,53.4 28.2,49.8 C 33.8,45.6 41.2,46.4 48.2,51.4 C 53.8,55.4 58.8,56.6 64.2,54.2 C 68.0,52.5 71.2,49.5 73.2,46.2 C 74.2,44.5 76.8,45.2 77.6,47.0 C 79.0,50.2 79.8,53.8 79.8,58.0 C 79.8,74.2 68.6,87.0 51.8,87.0 H 23.5 C 21.8,87.0 20.5,85.7 20.5,84.0 V 63.2 Z
+      M 29.2,63.8 V 78.5 H 51.4 C 63.6,78.5 70.8,70.2 70.8,58.4 C 70.8,57.4 70.7,56.5 70.6,55.6 C 66.2,59.8 60.4,61.6 54.0,59.8 C 49.4,58.5 44.8,55.2 40.4,53.0 C 36.2,50.9 32.8,52.2 30.8,55.2 C 29.6,57.0 29.2,60.2 29.2,63.8 Z
+    "/>
+  </g>
+
+  <!-- Main Ad Headline -->
+  <text x="540" y="960" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-size="78" font-weight="800" letter-spacing="-2">Seduh Kopi Enak</text>
+  <text x="540" y="1052" text-anchor="middle" fill="#FF9500" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-size="78" font-weight="800" letter-spacing="-2">Sejak Tuangan Pertama.</text>
+
+  <text x="540" y="1140" text-anchor="middle" fill="#94A3B8" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-size="32" font-weight="500">AI Dial-in Grinder · Paspor Kopi · Story 9:16</text>
+
+  <!-- 3 Feature Pills -->
+  <rect x="140" y="1230" width="800" height="90" rx="28" fill="#171A24" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="2"/>
+  <text x="540" y="1286" text-anchor="middle" fill="#FFFFFF" font-family="'Space Mono', monospace" font-size="26" font-weight="700">1. SCAN KEMASAN ➔ KLIK GRINDER PAS</text>
+
+  <rect x="140" y="1344" width="800" height="90" rx="28" fill="#171A24" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="2"/>
+  <text x="540" y="1400" text-anchor="middle" fill="#FFFFFF" font-family="'Space Mono', monospace" font-size="26" font-weight="700">2. KOLEKSI PASPOR NUSANTARA &amp; DUNIA</text>
+
+  <rect x="140" y="1458" width="800" height="90" rx="28" fill="#171A24" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="2"/>
+  <text x="540" y="1514" text-anchor="middle" fill="#FFFFFF" font-family="'Space Mono', monospace" font-size="26" font-weight="700">3. CETAK IG STORY 9:16 GRATIS 100%</text>
+
+  <!-- Bottom CTA -->
+  <rect x="240" y="1640" width="600" height="104" rx="52" fill="#FF9500"/>
+  <text x="540" y="1706" text-anchor="middle" fill="#000000" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-size="36" font-weight="800">Coba Gratis di iOS &amp; Android</text>
+</svg>

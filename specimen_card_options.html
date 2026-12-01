@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrewWhile — 3 Opsi Visual Specimen Card (Spotify-Style)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0F1013;
+      color: #F4F4F5;
+    }
+    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-screen py-8 px-4">
+  <div class="max-w-6xl mx-auto space-y-6">
+
+    <!-- Top Header & Origin Switcher -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-white/10 pb-5">
+      <div>
+        <span class="text-[11px] font-mono-tech font-bold uppercase tracking-widest text-[#FF6224]">BrewWhile · Visual-First Specimen Card</span>
+        <h1 class="text-2xl font-extrabold tracking-tight text-white mt-1">3 Opsi Visual Specimen Card (Bukan Tumpukan Teks)</h1>
+        <p class="text-xs text-zinc-400 mt-1">Fokus pada visual artwork, komposisi asimetris/bento, dan teks super ringkas ala Spotify Share Card.</p>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-[11px] text-zinc-400 mr-1">Origin:</span>
+        <button onclick="setDemoOrigin(0)" id="origBtn-0" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#FF6224] text-white cursor-pointer transition">Argopuro</button>
+        <button onclick="setDemoOrigin(1)" id="origBtn-1" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-zinc-300 hover:bg-white/15 cursor-pointer transition">Kerinci</button>
+        <button onclick="setDemoOrigin(2)" id="origBtn-2" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-zinc-300 hover:bg-white/15 cursor-pointer transition">Puntang</button>
+      </div>
+    </div>
+
+    <!-- 3 Options Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+
+      <!-- ========================================================= -->
+      <!-- OPSI A: SPOTIFY CLASSIC (ALBUM ARTWORK + MINIMAL FOOTER)  -->
+      <!-- ========================================================= -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <div>
+            <span class="text-[10px] font-mono-tech font-bold uppercase tracking-wider text-[#FF6224]">Opsi A</span>
+            <h2 class="text-sm font-bold text-white">Spotify Classic Cover Card</h2>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold text-zinc-300">Paling Ikonik</span>
+        </div>
+
+        <div class="bg-[#F0EFEC] rounded-[34px] p-4 shadow-2xl">
+          <!-- Outer Spotify Frame -->
+          <div id="optACard" class="rounded-[26px] p-4 text-white shadow-xl transition-all duration-300" style="background: linear-gradient(160deg, #C94A18 0%, #6B230B 55%, #161618 100%);">
+
+            <!-- Square Artwork Box (Focal Point!) -->
+            <div class="relative aspect-[4/3] rounded-[20px] overflow-hidden shadow-lg bg-black/30">
+              <img id="optAImg" src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=700&q=80" alt="Origin Cover" class="w-full h-full object-cover opacity-90 transition duration-300" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+              <!-- Top Floating Stamp -->
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md font-mono-tech text-[9.5px] font-bold tracking-wider text-white js-serial">#001 · AGP</span>
+                <span class="px-2.5 py-1 rounded-full bg-[#FF6224] text-[9.5px] font-bold text-white js-status">Dialed-In</span>
+              </div>
+              <!-- Bottom Graphic Badge Inside Artwork -->
+              <div class="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between">
+                <div>
+                  <span class="font-mono-tech text-[9.5px] uppercase tracking-widest text-white/75 block js-elev">1.400 MDPL</span>
+                  <h3 class="text-2xl font-black tracking-tight leading-none text-white mt-0.5 js-name">Argopuro</h3>
+                </div>
+                <span class="font-mono-tech text-2xl font-black text-white/30 leading-none js-code">AGP</span>
+              </div>
+            </div>
+
+            <!-- Minimal Spotify-style Track Info (Only 2 Clean Lines + Code) -->
+            <div class="mt-3.5 flex items-center justify-between gap-2 px-0.5">
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-white truncate js-notes">Peach · Jasmine · Honey</p>
+                <p class="text-[10.5px] text-white/70 truncate mt-0.5 js-sub">Anaerobic · V60 14 Klik · 2x</p>
+              </div>
+              <div class="w-8 h-8 rounded-full bg-white text-[#141414] flex items-center justify-center flex-shrink-0 shadow">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </div>
+            </div>
+
+            <!-- Spotify-style Soundwave Barcode -->
+            <div class="mt-3.5 pt-3 border-t border-white/15 flex items-center justify-between px-0.5">
+              <div class="flex items-center gap-[3px] opacity-90">
+                <span class="w-[2.5px] h-2 bg-white rounded-full"></span>
+                <span class="w-[2.5px] h-4 bg-white rounded-full"></span>
+                <span class="w-[2.5px] h-2.5 bg-white rounded-full"></span>
+                <span class="w-[2.5px] h-5 bg-white rounded-full"></span>
+                <span class="w-[2.5px] h-3 bg-white rounded-full"></span>
+                <span class="w-[2.5px] h-4 bg-white rounded-full"></span>
+                <span class="w-[2.5px] h-2 bg-white rounded-full"></span>
+                <span class="w-[2.5px] h-3.5 bg-white rounded-full"></span>
+                <span class="w-[2.5px] h-5 bg-white rounded-full"></span>
+                <span class="w-[2.5px] h-2.5 bg-white rounded-full"></span>
+              </div>
+              <span class="font-mono-tech text-[9.5px] font-black tracking-widest text-white/90">BREWWHILE</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 mt-3">
+            <button class="flex-1 py-2.5 rounded-full bg-[#141414] text-white text-[11px] font-bold">Seduh Origin Ini ➔</button>
+            <button class="px-4 py-2.5 rounded-full bg-[#E6E4DF] text-[#141414] text-[11px] font-bold">Share IG</button>
+          </div>
+        </div>
+        <p class="text-[11px] text-zinc-400 px-1 leading-relaxed">
+          <b>Kenapa bagus:</b> 70% kartu diisi visual artwork, teks cuma 2 baris + barcode gelombang. Persis feel Spotify Share Card.
+        </p>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- OPSI B: HORIZONTAL BENTO SPLIT (LEFT ART + RIGHT SPEC)    -->
+      <!-- ========================================================= -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <div>
+            <span class="text-[10px] font-mono-tech font-bold uppercase tracking-wider text-emerald-400">Opsi B</span>
+            <h2 class="text-sm font-bold text-white">Bento Split + Visual Emblem</h2>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold text-zinc-300">Asimetris Modern</span>
+        </div>
+
+        <div class="bg-[#F0EFEC] rounded-[34px] p-4 shadow-2xl">
+          <div class="bg-white rounded-[26px] p-3.5 text-[#141414] shadow-sm border border-black/5 space-y-2.5">
+
+            <!-- Row 1: Split Left Visual + Right Info (Breaks Vertical Monotony!) -->
+            <div class="grid grid-cols-12 gap-3 items-stretch">
+              <!-- Left Square Artwork Emblem (5 cols) -->
+              <div id="optBArt" class="col-span-5 rounded-[20px] p-3 text-white flex flex-col justify-between relative overflow-hidden min-h-[132px]" style="background: linear-gradient(145deg, #FF6224, #9A2E06);">
+                <!-- Topographic SVG Pattern -->
+                <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 120 120" fill="none">
+                  <circle cx="95" cy="25" r="45" stroke="white" stroke-width="1.2"/>
+                  <circle cx="95" cy="25" r="32" stroke="white" stroke-width="1.2"/>
+                  <circle cx="95" cy="25" r="19" stroke="white" stroke-width="1.2"/>
+                  <path d="M0 95 Q 40 70 80 95 T 130 85" stroke="white" stroke-width="1.5"/>
+                </svg>
+                <span class="relative z-10 font-mono-tech text-[9px] font-bold text-white/85 js-serial">#001</span>
+                <div class="relative z-10">
+                  <span class="font-mono-tech text-2xl font-black tracking-tighter leading-none block js-code">AGP</span>
+                  <span class="text-[9px] font-semibold text-white/80 block mt-0.5 js-elev">1.400m</span>
+                </div>
+              </div>
+
+              <!-- Right Title & Character (7 cols) -->
+              <div class="col-span-7 flex flex-col justify-between py-0.5 min-w-0">
+                <div>
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="px-2 py-0.5 rounded-full bg-[#FF6224]/15 text-[#FF6224] text-[9px] font-bold js-status">Dialed-In</span>
+                    <span class="text-[10px] font-bold text-zinc-400 js-brews">2x</span>
+                  </div>
+                  <h3 class="text-xl font-black tracking-tight text-[#141414] mt-1.5 leading-tight truncate js-name">Argopuro</h3>
+                  <p class="text-[10.5px] text-zinc-500 truncate mt-0.5 js-proc">Anaerobic Natural</p>
+                </div>
+
+                <div class="bg-[#F0EFEC] rounded-xl px-2.5 py-2 mt-2">
+                  <p class="text-[10.5px] font-bold text-[#141414] leading-snug truncate js-notes">Peach · Jasmine · Honey</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 2: 2 Side-by-Side Bento Tiles -->
+            <div class="grid grid-cols-2 gap-2">
+              <div class="bg-[#F0EFEC] rounded-2xl p-3 flex items-center justify-between">
+                <div>
+                  <span class="text-[9px] text-zinc-500 font-semibold block">Rekor Dial-in</span>
+                  <b class="text-xs font-extrabold text-[#141414] js-dial">14 Klik</b>
+                </div>
+                <span class="text-[10px] font-bold text-zinc-500 js-method">V60 · 90°C</span>
+              </div>
+              <div class="bg-[#141414] text-white rounded-2xl p-3 flex items-center justify-between">
+                <div>
+                  <span class="text-[9px] text-zinc-400 font-semibold block">Sweet Spot</span>
+                  <b class="text-xs font-extrabold text-[#FF6224] js-sweet">100%</b>
+                </div>
+                <span class="font-mono-tech text-[9px] font-black tracking-wider text-white/75">BREWWHILE</span>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="flex items-center gap-2 mt-3">
+            <button class="flex-1 py-2.5 rounded-full bg-[#141414] text-white text-[11px] font-bold">Seduh Origin Ini ➔</button>
+            <button class="px-4 py-2.5 rounded-full bg-[#E6E4DF] text-[#141414] text-[11px] font-bold">Share IG</button>
+          </div>
+        </div>
+        <p class="text-[11px] text-zinc-400 px-1 leading-relaxed">
+          <b>Kenapa bagus:</b> Komposisi kiri-kanan + kotak bento bawah mematahkan pola lurus atas-bawah, tetap ringkas untuk dashboard &amp; IG.
+        </p>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- OPSI C: FULL-BLEED VISUAL POSTER + FLOATING GLASS DOCK     -->
+      <!-- ========================================================= -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <div>
+            <span class="text-[10px] font-mono-tech font-bold uppercase tracking-wider text-amber-400">Opsi C</span>
+            <h2 class="text-sm font-bold text-white">Full-Bleed Poster + Glass Dock</h2>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold text-zinc-300">Paling Estetik</span>
+        </div>
+
+        <div class="bg-[#F0EFEC] rounded-[34px] p-4 shadow-2xl">
+          <div class="relative h-[306px] rounded-[26px] overflow-hidden shadow-xl text-white">
+            <img id="optCImg" src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=700&q=80" alt="Origin Poster" class="absolute inset-0 w-full h-full object-cover" />
+            <div id="optCOverlay" class="absolute inset-0 transition duration-300" style="background: linear-gradient(180deg, rgba(20,20,20,0.35) 0%, rgba(20,20,20,0.10) 45%, rgba(16,16,18,0.88) 100%);"></div>
+
+            <!-- Top Corners Only -->
+            <div class="relative z-10 p-4 flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md font-mono-tech text-[9.5px] font-bold js-serial">#001 · AGP</span>
+              <span class="font-mono-tech text-[9.5px] font-black tracking-widest text-white/90">BREWWHILE</span>
+            </div>
+
+            <!-- Bottom Floating Glass Card -->
+            <div class="absolute bottom-3 left-3 right-3 z-10 rounded-[20px] bg-black/45 backdrop-blur-xl border border-white/15 p-3.5 space-y-2.5">
+              <div class="flex items-end justify-between gap-2">
+                <div class="min-w-0">
+                  <h3 class="text-xl font-black tracking-tight leading-none text-white js-name">Argopuro</h3>
+                  <p class="text-[10.5px] text-white/75 truncate mt-1 js-notes">Peach · Jasmine · Honey</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-[#FF6224] text-[9.5px] font-bold text-white flex-shrink-0 js-status">Dialed-In</span>
+              </div>
+
+              <div class="flex items-center justify-between pt-2 border-t border-white/15 text-[10px] font-mono-tech text-white/90">
+                <span class="js-sub">Anaerobic · V60 14 Klik · 2x</span>
+                <span class="font-bold text-[#FF6224] js-sweet">100% Pas</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 mt-3">
+            <button class="flex-1 py-2.5 rounded-full bg-[#141414] text-white text-[11px] font-bold">Seduh Origin Ini ➔</button>
+            <button class="px-4 py-2.5 rounded-full bg-[#E6E4DF] text-[#141414] text-[11px] font-bold">Share IG</button>
+          </div>
+        </div>
+        <p class="text-[11px] text-zinc-400 px-1 leading-relaxed">
+          <b>Kenapa bagus:</b> Tampil seperti poster foto / Spotify Canvas dengan 1 floating glass dock di bawah—paling minim teks dan langsung siap IG.
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const origins = [
+      {
+        serial: '#001 · AGP',
+        code: 'AGP',
+        name: 'Argopuro',
+        elev: '1.400 MDPL',
+        proc: 'Anaerobic Natural',
+        notes: 'Peach · Jasmine · Honey',
+        sub: 'Anaerobic · V60 14 Klik · 2x',
+        status: 'Dialed-In',
+        brews: '2x Seduh',
+        sweet: '100% Pas',
+        dial: '14 Klik',
+        method: 'V60 · 90°C',
+        gradA: 'linear-gradient(160deg, #C94A18 0%, #6B230B 55%, #161618 100%)',
+        gradB: 'linear-gradient(145deg, #FF6224, #9A2E06)',
+        img: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        serial: '#002 · KRC',
+        code: 'KRC',
+        name: 'Kerinci',
+        elev: '1.620 MDPL',
+        proc: 'Anaerobic Honey',
+        notes: 'Red Plum · Brown Sugar',
+        sub: 'Honey · V60 15 Klik · 1x',
+        status: 'Dialed-In',
+        brews: '1x Seduh',
+        sweet: '100% Pas',
+        dial: '15 Klik',
+        method: 'V60 · 91°C',
+        gradA: 'linear-gradient(160deg, #059669 0%, #064E3B 55%, #111827 100%)',
+        gradB: 'linear-gradient(145deg, #10B981, #065F46)',
+        img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        serial: '#003 · PTG',
+        code: 'PTG',
+        name: 'Puntang',
+        elev: '1.500 MDPL',
+        proc: 'Washed Process',
+        notes: 'Citrus · Jasmine · Crisp',
+        sub: 'Washed · Origami 14 Klik · 5x',
+        status: 'Mastered',
+        brews: '5x Seduh',
+        sweet: '80% Pas',
+        dial: '14 Klik',
+        method: 'Origami · 92°C',
+        gradA: 'linear-gradient(160deg, #2563EB 0%, #1E3A8A 55%, #111827 100%)',
+        gradB: 'linear-gradient(145deg, #3B82F6, #1D4ED8)',
+        img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80'
+      }
+    ];
+
+    function setDemoOrigin(idx) {
+      const o = origins[idx];
+      [0, 1, 2].forEach(i => {
+        const b = document.getElementById('origBtn-' + i);
+        b.className = i === idx
+          ? 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#FF6224] text-white cursor-pointer transition'
+          : 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-zinc-300 hover:bg-white/15 cursor-pointer transition';
+      });
+      document.querySelectorAll('.js-serial').forEach(el => el.textContent = o.serial);
+      document.querySelectorAll('.js-code').forEach(el => el.textContent = o.code);
+      document.querySelectorAll('.js-name').forEach(el => el.textContent = o.name);
+      document.querySelectorAll('.js-elev').forEach(el => el.textContent = o.elev);
+      document.querySelectorAll('.js-proc').forEach(el => el.textContent = o.proc);
+      document.querySelectorAll('.js-notes').forEach(el => el.textContent = o.notes);
+      document.querySelectorAll('.js-sub').forEach(el => el.textContent = o.sub);
+      document.querySelectorAll('.js-status').forEach(el => el.textContent = o.status);
+      document.querySelectorAll('.js-brews').forEach(el => el.textContent = o.brews);
+      document.querySelectorAll('.js-sweet').forEach(el => el.textContent = o.sweet);
+      document.querySelectorAll('.js-dial').forEach(el => el.textContent = o.dial);
+      document.querySelectorAll('.js-method').forEach(el => el.textContent = o.method);
+      document.getElementById('optACard').style.background = o.gradA;
+      document.getElementById('optBArt').style.background = o.gradB;
+      document.getElementById('optAImg').src = o.img;
+      document.getElementById('optCImg').src = o.img;
+    }
+  </script>
+</body>
+</html>
